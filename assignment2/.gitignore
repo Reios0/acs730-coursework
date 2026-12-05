@@ -1,0 +1,6 @@
+*.pem
+*.tfstate
+*.tfstate.*
+.terraform/
+packer_cache/
+tfplan

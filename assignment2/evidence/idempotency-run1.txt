@@ -1,0 +1,60 @@
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' 
+instead. This feature will be removed from amazon.aws in a release after 
+2026-12-01. Deprecation warnings can be disabled by setting 
+deprecation_warnings=False in ansible.cfg.
+
+PLAY [Configure the Assignment 2 web servers] **********************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-0cf87d195c1d67f15]
+ok: [i-0850c23d3dca5fecd]
+
+TASK [webserver : Install the packages the application needs] ******************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-0850c23d3dca5fecd]
+ok: [i-0cf87d195c1d67f15]
+
+TASK [webserver : Create the unprivileged service account] *********************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-0cf87d195c1d67f15]
+changed: [i-0850c23d3dca5fecd]
+
+TASK [webserver : Create the application directory] ****************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-0cf87d195c1d67f15]
+changed: [i-0850c23d3dca5fecd]
+
+TASK [webserver : Render the landing page from a template] *********************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-0850c23d3dca5fecd]
+changed: [i-0cf87d195c1d67f15]
+
+TASK [webserver : Install the systemd unit from a template] ********************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-0850c23d3dca5fecd]
+changed: [i-0cf87d195c1d67f15]
+
+TASK [webserver : Enable the service and make sure it is running] **************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-0850c23d3dca5fecd]
+changed: [i-0cf87d195c1d67f15]
+
+RUNNING HANDLER [webserver : Restart acs730-web] *******************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-0850c23d3dca5fecd]
+changed: [i-0cf87d195c1d67f15]
+
+PLAY RECAP *********************************************************************
+i-0850c23d3dca5fecd        : ok=8    changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+i-0cf87d195c1d67f15        : ok=8    changed=6    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
