@@ -1,0 +1,33 @@
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' 
+instead. This feature will be removed from amazon.aws in a release after 
+2026-12-01. Deprecation warnings can be disabled by setting 
+deprecation_warnings=False in ansible.cfg.
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+i-0cf87d195c1d67f15 | CHANGED | rc=0 >>
+<!doctype html>
+<html>
+  <head><title>ACS730 Assignment 2</title></head>
+  <body>
+    <h1>ACS730 Assignment 2</h1>
+    <p>Host name: ip-172-31-20-14</p>
+    <p>Private IP: 172.31.20.14</p>
+    <p>Distribution: Amazon 2023</p>
+    <p>Served by: acs730web on port 80</p>
+    <p>Build: ansible-converge</p>
+  </body>
+</html>
+i-0850c23d3dca5fecd | CHANGED | rc=0 >>
+<!doctype html>
+<html>
+  <head><title>ACS730 Assignment 2</title></head>
+  <body>
+    <h1>ACS730 Assignment 2</h1>
+    <p>Host name: ip-172-31-25-73</p>
+    <p>Private IP: 172.31.25.73</p>
+    <p>Distribution: Amazon 2023</p>
+    <p>Served by: acs730web on port 80</p>
+    <p>Build: ansible-converge</p>
+  </body>
+</html>
