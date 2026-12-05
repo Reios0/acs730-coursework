@@ -1,0 +1,3 @@
+Clock start: EC2 LaunchTime of this instance (2026-12-05T01:48:22+00:00)
+Clock stop: first HTTP 200 from the instance public address
+converge-on-boot: 137 seconds
