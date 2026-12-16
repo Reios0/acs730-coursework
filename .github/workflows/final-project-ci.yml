@@ -1,0 +1,60 @@
+name: final-project-ci
+
+# For validation only, on a GitHub-hosted runner with no AWS credentials.
+# Runs on every PR that touches final-project/.
+on:
+  pull_request:
+    paths:
+      - 'final-project/**'
+      - '.github/workflows/final-project-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.3
+          terraform_wrapper: false
+
+      - name: Terraform fmt and validate
+        run: |
+          terraform fmt -check -recursive final-project/terraform
+          cd final-project/terraform/dev
+          terraform init -backend=false -input=false
+          terraform validate
+
+      - name: Install kubeconform v0.8.0
+        run: |
+          curl -sSfL -o /tmp/kubeconform.tar.gz \
+            https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz
+          tar -xzf /tmp/kubeconform.tar.gz -C /tmp kubeconform
+          sudo install -m 0755 /tmp/kubeconform /usr/local/bin/kubeconform
+          kubeconform -v
+
+      - name: Validate the Kubernetes manifests
+        run: |
+          kubeconform -strict -summary \
+            final-project/k8s/rbac.yaml \
+            final-project/k8s/deployment.yaml \
+            final-project/k8s/service.yaml
+
+  tfsec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tfsec 1.28.14
+        run: |
+          curl -sSfL --retry 5 -o /tmp/tfsec \
+            https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64
+          sudo install -m 0755 /tmp/tfsec /usr/local/bin/tfsec
+
+      - name: Scan final-project at HIGH and above
+        run: tfsec final-project/terraform --minimum-severity HIGH --no-color
+

@@ -1,0 +1,90 @@
+name: final-project-deploy
+
+# push to main ONLY. Never pull_request: this job runs on a self-hosted
+# runner on my workstation, with the workstation's instance profile.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'final-project/**'
+      - '.github/workflows/final-project-deploy.yml'
+      - '!final-project/evidence/**'
+      - '!final-project/REPORT.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-project-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    env:
+      CLUSTER: acs730-final
+      NS: final
+      DEPLOYMENT: frontend
+      KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+      AWS_DEFAULT_REGION: us-east-1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Credential model and trigger
+        run: |
+          echo "trigger: event=${{ github.event_name }} ref=${{ github.ref }} sha=${{ github.sha }}"
+          echo "identity: $(aws sts get-caller-identity --query Arn --output text)"
+          echo "AWS key variables present in this job: $(env | grep -cE '^AWS_(ACCESS_KEY_ID|SECRET_ACCESS_KEY|SESSION_TOKEN)=' || true)"
+          for t in terraform ansible-playbook kubectl kind docker session-manager-plugin; do command -v $t; done
+
+      - name: Compute an image tag from the commit
+        id: meta
+        run: echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Terraform apply
+        working-directory: final-project/terraform/dev
+        run: |
+          export TF_VAR_client_cidr="$(curl -s https://checkip.amazonaws.com | tr -d '\n')/32"
+          terraform init -input=false
+          terraform plan -input=false -no-color -out=tfplan
+          terraform apply -input=false -no-color tfplan
+          terraform output -raw backend_public_ip > "$RUNNER_TEMP/backend_ip"
+
+      - name: Converge the backend with Ansible
+        working-directory: final-project/ansible
+        run: |
+          bash ../scripts/wait-ssm.sh 1
+          for i in $(seq 1 30); do ansible -i inventory/ role_api -m ansible.builtin.ping && break; sleep 10; done
+          ansible-playbook -i inventory/ site.yml -l role_api
+
+      - name: Build the image
+        run: docker build -t "final-frontend:${{ steps.meta.outputs.tag }}" final-project/app
+
+      - name: Load the image into the kind cluster
+        run: kind load docker-image "final-frontend:${{ steps.meta.outputs.tag }}" --name "$CLUSTER"
+
+      - name: Apply the manifests
+        run: |
+          BACKEND_IP=$(cat "$RUNNER_TEMP/backend_ip")
+          kubectl create configmap backend-config \
+            --from-literal=BACKEND_URL="http://$BACKEND_IP" \
+            --dry-run=client -o yaml | kubectl apply -n "$NS" -f -
+          sed -e "s/IMAGE_TAG/${{ steps.meta.outputs.tag }}/g" -e "s/BACKEND_IP/$BACKEND_IP/" \
+            final-project/k8s/deployment.yaml | kubectl apply -n "$NS" -f -
+          kubectl apply -n "$NS" -f final-project/k8s/service.yaml
+
+      - name: Wait for the rollout (fail the job if it does not finish)
+        run: kubectl -n "$NS" rollout status "deployment/$DEPLOYMENT" --timeout=120s
+
+      - name: Smoke test (from frontend to backend)
+        run: |
+          body=$(curl -fsS --retry 5 --retry-delay 2 http://localhost:30090/status)
+          echo "$body"
+          echo "$body" | grep -q '"host"'
+
+      - name: What is running now
+        if: always()
+        run: |
+          kubectl -n "$NS" get deployment,pods -o wide
+          kubectl -n "$NS" rollout history "deployment/$DEPLOYMENT" | tail -5
+
