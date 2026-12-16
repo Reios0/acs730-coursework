@@ -1,0 +1,14 @@
+== frontend root ==
+ACS730 final project frontend, version sha-863df8a
+== frontend /status (calls the backend) ==
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Wed, 16 Dec 2026 23:37:44 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 111
+
+{"backend":{"build":"pipeline","host":"ip-10-40-1-58","port":80,"service":"backend"},"frontend":"sha-863df8a"}
+
+== backend ==
+{"service": "backend", "host": "ip-10-40-1-58", "build": "pipeline", "port": 80}
