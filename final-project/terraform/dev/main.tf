@@ -35,7 +35,7 @@ module "app" {
   instance_count      = 1
   alarm_cpu_threshold = 80
   db_password         = data.aws_ssm_parameter.db_password.value
-  http_cidrs          = [var.client_cidr]
+  http_cidrs          = ["0.0.0.0/0"]
   install_nginx       = false
 }
 
