@@ -1,0 +1,792 @@
+{"conclusion":"success","displayTitle":"Merge pull request #21 from Reios0/final-project","event":"push","headBranch":"main","headSha":"863df8acd37d4b88fbf458966b94cdb4e69757c3"}
+[{"mergedAt":"2026-12-16T23:25:24Z","number":21,"title":"Final project"}]
+== full log ==
+deploy	Set up job	﻿2026-12-16T23:25:30.3347088Z Current runner version: '2.338.2'
+deploy	Set up job	2026-12-16T23:25:30.3360411Z Runner name: 'acs730-workstation'
+deploy	Set up job	2026-12-16T23:25:30.3362168Z Runner group name: 'Default'
+deploy	Set up job	2026-12-16T23:25:30.3363870Z Machine name: 'ip-172-31-19-198'
+deploy	Set up job	2026-12-16T23:25:30.3369599Z ##[group]GITHUB_TOKEN Permissions
+deploy	Set up job	2026-12-16T23:25:30.3373925Z Contents: read
+deploy	Set up job	2026-12-16T23:25:30.3375140Z Metadata: read
+deploy	Set up job	2026-12-16T23:25:30.3376367Z ##[endgroup]
+deploy	Set up job	2026-12-16T23:25:30.3380079Z Secret source: Actions
+deploy	Set up job	2026-12-16T23:25:30.3382129Z Cache mode: write
+deploy	Set up job	2026-12-16T23:25:30.3384351Z Prepare workflow directory
+deploy	Set up job	2026-12-16T23:25:30.4137713Z Prepare all required actions
+deploy	Set up job	2026-12-16T23:25:30.4267529Z Getting action download info
+deploy	Set up job	2026-12-16T23:25:30.7316487Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+deploy	Set up job	2026-12-16T23:25:31.1730986Z Complete job name: deploy
+deploy	Run actions/checkout@v4	﻿2026-12-16T23:25:31.3428508Z ##[group]Run actions/checkout@v4
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3430010Z with:
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3430721Z   repository: Reios0/acs730-coursework
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3437532Z   token: ***
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3438194Z   ssh-strict: true
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3438844Z   ssh-user: git
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3439500Z   persist-credentials: true
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3440236Z   clean: true
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3440887Z   sparse-checkout-cone-mode: true
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3441650Z   fetch-depth: 1
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3442291Z   fetch-tags: false
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3442947Z   show-progress: true
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3443627Z   lfs: false
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3444267Z   submodules: false
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3444937Z   set-safe-directory: true
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3445679Z   allow-unsafe-pr-checkout: false
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3446926Z env:
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3447550Z   CLUSTER: acs730-final
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3448239Z   NS: final
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3448848Z   DEPLOYMENT: frontend
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3449887Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3451182Z   AWS_DEFAULT_REGION: us-east-1
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.3452073Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6203621Z Syncing repository: Reios0/acs730-coursework
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6210382Z ##[group]Getting Git version info
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6214257Z Working directory is '/home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework'
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6219988Z [command]/usr/bin/git version
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6222605Z git version 2.50.1
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6249033Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6264759Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/fb14ed9f-6308-4a50-974d-b071a3a65384/.gitconfig'
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6280611Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/fb14ed9f-6308-4a50-974d-b071a3a65384' before making global git config changes
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6287329Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6292956Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6369367Z [command]/usr/bin/git config --local --get remote.origin.url
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6424219Z https://github.com/Reios0/acs730-coursework
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6455724Z ##[group]Removing previously created refs, to avoid conflicts
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6462259Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6507778Z refs/heads/main
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6530591Z [command]/usr/bin/git checkout --detach
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6650621Z HEAD is now at 6b34ce6 Lab 7: README, evidence, rollback write-up
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6758145Z [command]/usr/bin/git branch --delete --force main
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6780292Z Deleted branch main (was 6b34ce6).
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6868658Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.6875287Z [command]/usr/bin/git submodule status
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.7324301Z ##[group]Cleaning the repository
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.7333598Z [command]/usr/bin/git clean -ffdx
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.7378546Z [command]/usr/bin/git reset --hard HEAD
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.7660362Z HEAD is now at 6b34ce6 Lab 7: README, evidence, rollback write-up
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.7674077Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.7680418Z ##[group]Disabling automatic garbage collection
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.7684256Z [command]/usr/bin/git config --local gc.auto 0
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.7712062Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.7716518Z ##[group]Setting up auth
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.7738844Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.7795113Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.8240652Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.8295227Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.8696065Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.8755866Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.9361283Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.9455152Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.9640752Z ##[group]Fetching the repository
+deploy	Run actions/checkout@v4	2026-12-16T23:25:31.9726933Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +863df8acd37d4b88fbf458966b94cdb4e69757c3:refs/remotes/origin/main
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.0889497Z From https://github.com/Reios0/acs730-coursework
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.0896331Z  + 6b34ce6...863df8a 863df8acd37d4b88fbf458966b94cdb4e69757c3 -> origin/main  (forced update)
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.0924493Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.0933638Z ##[group]Determining the checkout info
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.0937194Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.0939561Z [command]/usr/bin/git sparse-checkout disable
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1004471Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1104018Z ##[group]Checking out the ref
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1107355Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1204199Z Warning: you are leaving 1 commit behind, not connected to
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1225480Z any of your branches:
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1240868Z 
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1264400Z   6b34ce6 Lab 7: README, evidence, rollback write-up
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1292699Z 
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1297121Z If you want to keep it by creating a new branch, this may be a good time
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1319476Z to do so with:
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1332577Z 
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1367874Z  git branch <new-branch-name> 6b34ce6
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1370476Z 
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1398447Z Switched to a new branch 'main'
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1403020Z branch 'main' set up to track 'origin/main'.
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1459175Z ##[endgroup]
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1512692Z [command]/usr/bin/git log -1 --format=%H
+deploy	Run actions/checkout@v4	2026-12-16T23:25:32.1551194Z 863df8acd37d4b88fbf458966b94cdb4e69757c3
+deploy	Credential model and trigger	﻿2026-12-16T23:25:32.1888793Z ##[group]Run echo "trigger: event=push ref=refs/heads/main sha=863df8acd37d4b88fbf458966b94cdb4e69757c3"
+deploy	Credential model and trigger	2026-12-16T23:25:32.1893010Z ^[[36;1mecho "trigger: event=push ref=refs/heads/main sha=863df8acd37d4b88fbf458966b94cdb4e69757c3"^[[0m
+deploy	Credential model and trigger	2026-12-16T23:25:32.1896474Z ^[[36;1mecho "identity: $(aws sts get-caller-identity --query Arn --output text)"^[[0m
+deploy	Credential model and trigger	2026-12-16T23:25:32.1901081Z ^[[36;1mecho "AWS key variables present in this job: $(env | grep -cE '^AWS_(ACCESS_KEY_ID|SECRET_ACCESS_KEY|SESSION_TOKEN)=' || true)"^[[0m
+deploy	Credential model and trigger	2026-12-16T23:25:32.1906225Z ^[[36;1mfor t in terraform ansible-playbook kubectl kind docker session-manager-plugin; do command -v $t; done^[[0m
+deploy	Credential model and trigger	2026-12-16T23:25:32.1918936Z shell: /usr/bin/bash -e {0}
+deploy	Credential model and trigger	2026-12-16T23:25:32.1920593Z env:
+deploy	Credential model and trigger	2026-12-16T23:25:32.1921596Z   CLUSTER: acs730-final
+deploy	Credential model and trigger	2026-12-16T23:25:32.1922744Z   NS: final
+deploy	Credential model and trigger	2026-12-16T23:25:32.1923766Z   DEPLOYMENT: frontend
+deploy	Credential model and trigger	2026-12-16T23:25:32.1925172Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Credential model and trigger	2026-12-16T23:25:32.1926841Z   AWS_DEFAULT_REGION: us-east-1
+deploy	Credential model and trigger	2026-12-16T23:25:32.1928205Z ##[endgroup]
+deploy	Credential model and trigger	2026-12-16T23:25:32.2081522Z trigger: event=push ref=refs/heads/main sha=863df8acd37d4b88fbf458966b94cdb4e69757c3
+deploy	Credential model and trigger	2026-12-16T23:25:33.3261851Z identity: arn:aws:sts::056432246332:assumed-role/LabRole/i-0c1d37eb8c8db9b16
+deploy	Credential model and trigger	2026-12-16T23:25:33.3311435Z AWS key variables present in this job: 0
+deploy	Credential model and trigger	2026-12-16T23:25:33.3313879Z /usr/local/bin/terraform
+deploy	Credential model and trigger	2026-12-16T23:25:33.3316460Z /usr/bin/ansible-playbook
+deploy	Credential model and trigger	2026-12-16T23:25:33.3318763Z /usr/local/bin/kubectl
+deploy	Credential model and trigger	2026-12-16T23:25:33.3325828Z /usr/local/bin/kind
+deploy	Credential model and trigger	2026-12-16T23:25:33.3346174Z /usr/bin/docker
+deploy	Credential model and trigger	2026-12-16T23:25:33.3347966Z /usr/local/bin/session-manager-plugin
+deploy	Compute an image tag from the commit	﻿2026-12-16T23:25:33.3467004Z ##[group]Run echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+deploy	Compute an image tag from the commit	2026-12-16T23:25:33.3469183Z ^[[36;1mecho "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"^[[0m
+deploy	Compute an image tag from the commit	2026-12-16T23:25:33.3474196Z shell: /usr/bin/bash -e {0}
+deploy	Compute an image tag from the commit	2026-12-16T23:25:33.3475973Z env:
+deploy	Compute an image tag from the commit	2026-12-16T23:25:33.3477220Z   CLUSTER: acs730-final
+deploy	Compute an image tag from the commit	2026-12-16T23:25:33.3478790Z   NS: final
+deploy	Compute an image tag from the commit	2026-12-16T23:25:33.3480187Z   DEPLOYMENT: frontend
+deploy	Compute an image tag from the commit	2026-12-16T23:25:33.3481963Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Compute an image tag from the commit	2026-12-16T23:25:33.3483967Z   AWS_DEFAULT_REGION: us-east-1
+deploy	Compute an image tag from the commit	2026-12-16T23:25:33.3485595Z ##[endgroup]
+deploy	Terraform apply	﻿2026-12-16T23:25:33.3679292Z ##[group]Run export TF_VAR_client_cidr="$(curl -s https://checkip.amazonaws.com | tr -d '\n')/32"
+deploy	Terraform apply	2026-12-16T23:25:33.3682864Z ^[[36;1mexport TF_VAR_client_cidr="$(curl -s https://checkip.amazonaws.com | tr -d '\n')/32"^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.3685371Z ^[[36;1mterraform init -input=false^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.3687276Z ^[[36;1mterraform plan -input=false -no-color -out=tfplan^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.3689434Z ^[[36;1mterraform apply -input=false -no-color tfplan^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.3691894Z ^[[36;1mterraform output -raw backend_public_ip > "$RUNNER_TEMP/backend_ip"^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.3698923Z shell: /usr/bin/bash -e {0}
+deploy	Terraform apply	2026-12-16T23:25:33.3700828Z env:
+deploy	Terraform apply	2026-12-16T23:25:33.3702730Z   CLUSTER: acs730-final
+deploy	Terraform apply	2026-12-16T23:25:33.3704054Z   NS: final
+deploy	Terraform apply	2026-12-16T23:25:33.3705198Z   DEPLOYMENT: frontend
+deploy	Terraform apply	2026-12-16T23:25:33.3706734Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Terraform apply	2026-12-16T23:25:33.3708562Z   AWS_DEFAULT_REGION: us-east-1
+deploy	Terraform apply	2026-12-16T23:25:33.3709954Z ##[endgroup]
+deploy	Terraform apply	2026-12-16T23:25:33.4591841Z ^[[0m^[[1mInitializing the backend...^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.5667127Z ^[[0m^[[32m
+deploy	Terraform apply	2026-12-16T23:25:33.5670333Z Successfully configured the backend "s3"! Terraform will automatically
+deploy	Terraform apply	2026-12-16T23:25:33.5675418Z use this backend unless the backend configuration changes.^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.6573266Z ^[[0m^[[1mInitializing modules...^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.6606023Z - app in ../modules
+deploy	Terraform apply	2026-12-16T23:25:33.6610464Z ^[[0m^[[1mInitializing provider plugins...^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.6614292Z - Reusing previous version of hashicorp/aws from the dependency lock file
+deploy	Terraform apply	2026-12-16T23:25:33.7402575Z - Installing hashicorp/aws v5.100.0...
+deploy	Terraform apply	2026-12-16T23:25:48.6950925Z - Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+deploy	Terraform apply	2026-12-16T23:25:48.6953582Z 
+deploy	Terraform apply	2026-12-16T23:25:48.6976772Z ^[[0m^[[1m^[[32mTerraform has been successfully initialized!^[[0m^[[32m^[[0m
+deploy	Terraform apply	2026-12-16T23:25:48.6996335Z ^[[0m^[[32m
+deploy	Terraform apply	2026-12-16T23:25:48.7002574Z You may now begin working with Terraform. Try running "terraform plan" to see
+deploy	Terraform apply	2026-12-16T23:25:48.7004887Z any changes that are required for your infrastructure. All Terraform commands
+deploy	Terraform apply	2026-12-16T23:25:48.7006799Z should now work.
+deploy	Terraform apply	2026-12-16T23:25:48.7007416Z 
+deploy	Terraform apply	2026-12-16T23:25:48.7008155Z If you ever set or change modules or backend configuration for Terraform,
+deploy	Terraform apply	2026-12-16T23:25:48.7010126Z rerun this command to reinitialize your working directory. If you forget, other
+deploy	Terraform apply	2026-12-16T23:25:48.7012333Z commands will detect it and remind you to do so if necessary.^[[0m
+deploy	Terraform apply	2026-12-16T23:25:55.0271729Z data.aws_ssm_parameter.db_password: Reading...
+deploy	Terraform apply	2026-12-16T23:25:55.0307133Z module.app.data.aws_ami.al2023: Reading...
+deploy	Terraform apply	2026-12-16T23:25:55.1047852Z data.aws_ssm_parameter.db_password: Read complete after 0s [id=/acs730/final-project/dev/db_password]
+deploy	Terraform apply	2026-12-16T23:25:55.4461266Z module.app.data.aws_ami.al2023: Read complete after 0s [id=ami-0e44ec6b0201b9709]
+deploy	Terraform apply	2026-12-16T23:25:55.7448617Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7459405Z Terraform used the selected providers to generate the following execution
+deploy	Terraform apply	2026-12-16T23:25:55.7469795Z plan. Resource actions are indicated with the following symbols:
+deploy	Terraform apply	2026-12-16T23:25:55.7498007Z   + create
+deploy	Terraform apply	2026-12-16T23:25:55.7501766Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7503041Z Terraform will perform the following actions:
+deploy	Terraform apply	2026-12-16T23:25:55.7504185Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7504896Z   # aws_cloudwatch_metric_alarm.backend_status will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7506151Z   + resource "aws_cloudwatch_metric_alarm" "backend_status" {
+deploy	Terraform apply	2026-12-16T23:25:55.7507361Z       + actions_enabled                       = true
+deploy	Terraform apply	2026-12-16T23:25:55.7508798Z       + alarm_description                     = "Backend VM failed an EC2 system or instance status check"
+deploy	Terraform apply	2026-12-16T23:25:55.7510437Z       + alarm_name                            = "final-project-dev-backend-status"
+deploy	Terraform apply	2026-12-16T23:25:55.7511670Z       + arn                                   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7512943Z       + comparison_operator                   = "GreaterThanThreshold"
+deploy	Terraform apply	2026-12-16T23:25:55.7515358Z       + dimensions                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7517739Z       + evaluate_low_sample_count_percentiles = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7519035Z       + evaluation_periods                    = 2
+deploy	Terraform apply	2026-12-16T23:25:55.7520049Z       + id                                    = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7521144Z       + metric_name                           = "StatusCheckFailed"
+deploy	Terraform apply	2026-12-16T23:25:55.7522135Z       + namespace                             = "AWS/EC2"
+deploy	Terraform apply	2026-12-16T23:25:55.7528507Z       + period                                = 60
+deploy	Terraform apply	2026-12-16T23:25:55.7529323Z       + statistic                             = "Maximum"
+deploy	Terraform apply	2026-12-16T23:25:55.7530097Z       + tags_all                              = {
+deploy	Terraform apply	2026-12-16T23:25:55.7530817Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7531462Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7532084Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7532722Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7533361Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7533887Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7534364Z       + threshold                             = 0
+deploy	Terraform apply	2026-12-16T23:25:55.7535138Z       + treat_missing_data                    = "missing"
+deploy	Terraform apply	2026-12-16T23:25:55.7535876Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7536147Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7536613Z   # module.app.aws_cloudwatch_metric_alarm.cpu_high[0] will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7537699Z   + resource "aws_cloudwatch_metric_alarm" "cpu_high" {
+deploy	Terraform apply	2026-12-16T23:25:55.7538458Z       + actions_enabled                       = true
+deploy	Terraform apply	2026-12-16T23:25:55.7539297Z       + alarm_name                            = "final-dev-cpu-high-0"
+deploy	Terraform apply	2026-12-16T23:25:55.7540219Z       + arn                                   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7541178Z       + comparison_operator                   = "GreaterThanThreshold"
+deploy	Terraform apply	2026-12-16T23:25:55.7542166Z       + dimensions                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7543324Z       + evaluate_low_sample_count_percentiles = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7544277Z       + evaluation_periods                    = 2
+deploy	Terraform apply	2026-12-16T23:25:55.7545081Z       + id                                    = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7545987Z       + metric_name                           = "CPUUtilization"
+deploy	Terraform apply	2026-12-16T23:25:55.7546880Z       + namespace                             = "AWS/EC2"
+deploy	Terraform apply	2026-12-16T23:25:55.7547727Z       + period                                = 120
+deploy	Terraform apply	2026-12-16T23:25:55.7549181Z       + statistic                             = "Average"
+deploy	Terraform apply	2026-12-16T23:25:55.7549972Z       + tags_all                              = {
+deploy	Terraform apply	2026-12-16T23:25:55.7550689Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7551377Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7552036Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7552750Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7553467Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7554057Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7554608Z       + threshold                             = 80
+deploy	Terraform apply	2026-12-16T23:25:55.7556107Z       + treat_missing_data                    = "missing"
+deploy	Terraform apply	2026-12-16T23:25:55.7556868Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7557125Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7557453Z   # module.app.aws_instance.web[0] will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7558250Z   + resource "aws_instance" "web" {
+deploy	Terraform apply	2026-12-16T23:25:55.7559007Z       + ami                                  = "ami-0e44ec6b0201b9709"
+deploy	Terraform apply	2026-12-16T23:25:55.7559938Z       + arn                                  = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7560748Z       + associate_public_ip_address          = true
+deploy	Terraform apply	2026-12-16T23:25:55.7561570Z       + availability_zone                    = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7562409Z       + cpu_core_count                       = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7563302Z       + cpu_threads_per_core                 = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7564261Z       + disable_api_stop                     = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7565666Z       + disable_api_termination              = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7566660Z       + ebs_optimized                        = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7567686Z       + enable_primary_ipv6                  = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7568737Z       + get_password_data                    = false
+deploy	Terraform apply	2026-12-16T23:25:55.7569575Z       + host_id                              = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7570563Z       + host_resource_group_arn              = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7571613Z       + iam_instance_profile                 = "LabInstanceProfile"
+deploy	Terraform apply	2026-12-16T23:25:55.7572510Z       + id                                   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7573388Z       + instance_initiated_shutdown_behavior = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7574323Z       + instance_lifecycle                   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7575280Z       + instance_state                       = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7576234Z       + instance_type                        = "t3.micro"
+deploy	Terraform apply	2026-12-16T23:25:55.7577171Z       + ipv6_address_count                   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7578192Z       + ipv6_addresses                       = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7579150Z       + key_name                             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7580059Z       + monitoring                           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7580999Z       + outpost_arn                          = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7581991Z       + password_data                        = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7583052Z       + placement_group                      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7584149Z       + placement_partition_number           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7585269Z       + primary_network_interface_id         = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7586323Z       + private_dns                          = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7587347Z       + private_ip                           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7588274Z       + public_dns                           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7589158Z       + public_ip                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7590138Z       + secondary_private_ips                = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7591596Z       + security_groups                      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7592511Z       + source_dest_check                    = true
+deploy	Terraform apply	2026-12-16T23:25:55.7593361Z       + spot_instance_request_id             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7594287Z       + subnet_id                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7595252Z       + tags                                 = {
+deploy	Terraform apply	2026-12-16T23:25:55.7595916Z           + "Name" = "final-dev-web-0"
+deploy	Terraform apply	2026-12-16T23:25:55.7596533Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7597029Z       + tags_all                             = {
+deploy	Terraform apply	2026-12-16T23:25:55.7597710Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7598350Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7599001Z           + "Name"        = "final-dev-web-0"
+deploy	Terraform apply	2026-12-16T23:25:55.7599750Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7601348Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7602127Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7602932Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7603547Z       + tenancy                              = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7604531Z       + user_data                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7605420Z       + user_data_base64                     = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7606242Z       + user_data_replace_on_change          = false
+deploy	Terraform apply	2026-12-16T23:25:55.7607121Z       + vpc_security_group_ids               = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7607798Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7611353Z       + capacity_reservation_specification (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7612571Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7612830Z       + cpu_options (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7613319Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7613612Z       + ebs_block_device (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7614066Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7614344Z       + enclave_options (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7614793Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7615101Z       + ephemeral_block_device (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7615659Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7615939Z       + instance_market_options (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7616418Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7616958Z       + maintenance_options (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7617736Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7617947Z       + metadata_options {
+deploy	Terraform apply	2026-12-16T23:25:55.7618775Z           + http_endpoint               = "enabled"
+deploy	Terraform apply	2026-12-16T23:25:55.7619927Z           + http_protocol_ipv6          = "disabled"
+deploy	Terraform apply	2026-12-16T23:25:55.7620762Z           + http_put_response_hop_limit = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7621601Z           + http_tokens                 = "required"
+deploy	Terraform apply	2026-12-16T23:25:55.7622401Z           + instance_metadata_tags      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7623150Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7623415Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7623681Z       + network_interface (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7624191Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7624465Z       + private_dns_name_options (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7625058Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7625266Z       + root_block_device {
+deploy	Terraform apply	2026-12-16T23:25:55.7625860Z           + delete_on_termination = true
+deploy	Terraform apply	2026-12-16T23:25:55.7626612Z           + device_name           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7627315Z           + encrypted             = true
+deploy	Terraform apply	2026-12-16T23:25:55.7628053Z           + iops                  = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7628810Z           + kms_key_id            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7629626Z           + tags_all              = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7630419Z           + throughput            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7631895Z           + volume_id             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7632829Z           + volume_size           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7633781Z           + volume_type           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7634606Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7635336Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7635737Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7636712Z   # module.app.aws_internet_gateway.main will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7637730Z   + resource "aws_internet_gateway" "main" {
+deploy	Terraform apply	2026-12-16T23:25:55.7638742Z       + arn      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7639598Z       + id       = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7640426Z       + owner_id = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7641332Z       + tags     = {
+deploy	Terraform apply	2026-12-16T23:25:55.7642040Z           + "Name" = "final-dev-igw"
+deploy	Terraform apply	2026-12-16T23:25:55.7642770Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7643476Z       + tags_all = {
+deploy	Terraform apply	2026-12-16T23:25:55.7644139Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7645007Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7645803Z           + "Name"        = "final-dev-igw"
+deploy	Terraform apply	2026-12-16T23:25:55.7646545Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7647399Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7648193Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7649004Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7649699Z       + vpc_id   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7650474Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7650869Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7651262Z   # module.app.aws_route_table.public will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7652223Z   + resource "aws_route_table" "public" {
+deploy	Terraform apply	2026-12-16T23:25:55.7653269Z       + arn              = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7654207Z       + id               = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7655122Z       + owner_id         = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7656127Z       + propagating_vgws = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7657036Z       + route            = [
+deploy	Terraform apply	2026-12-16T23:25:55.7658080Z           + {
+deploy	Terraform apply	2026-12-16T23:25:55.7658822Z               + cidr_block                 = "0.0.0.0/0"
+deploy	Terraform apply	2026-12-16T23:25:55.7659799Z               + gateway_id                 = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7660828Z                 # (11 unchanged attributes hidden)
+deploy	Terraform apply	2026-12-16T23:25:55.7661798Z             },
+deploy	Terraform apply	2026-12-16T23:25:55.7662376Z         ]
+deploy	Terraform apply	2026-12-16T23:25:55.7663117Z       + tags             = {
+deploy	Terraform apply	2026-12-16T23:25:55.7663880Z           + "Name" = "final-dev-public-rt"
+deploy	Terraform apply	2026-12-16T23:25:55.7664764Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7665459Z       + tags_all         = {
+deploy	Terraform apply	2026-12-16T23:25:55.7666227Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7667109Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7667941Z           + "Name"        = "final-dev-public-rt"
+deploy	Terraform apply	2026-12-16T23:25:55.7668731Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7669732Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7670572Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7671400Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7672070Z       + vpc_id           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7672859Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7673297Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7673839Z   # module.app.aws_route_table_association.public["a"] will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7675290Z   + resource "aws_route_table_association" "public" {
+deploy	Terraform apply	2026-12-16T23:25:55.7676320Z       + id             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7677277Z       + route_table_id = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7678176Z       + subnet_id      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7679116Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7679430Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7679989Z   # module.app.aws_route_table_association.public["b"] will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7681067Z   + resource "aws_route_table_association" "public" {
+deploy	Terraform apply	2026-12-16T23:25:55.7681913Z       + id             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7682665Z       + route_table_id = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7683604Z       + subnet_id      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7684324Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7684783Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7685188Z   # module.app.aws_security_group.web will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7686095Z   + resource "aws_security_group" "web" {
+deploy	Terraform apply	2026-12-16T23:25:55.7686887Z       + arn                    = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7687795Z       + description            = "HTTP only"
+deploy	Terraform apply	2026-12-16T23:25:55.7689018Z       + egress                 = [
+deploy	Terraform apply	2026-12-16T23:25:55.7689778Z           + {
+deploy	Terraform apply	2026-12-16T23:25:55.7690417Z               + cidr_blocks      = [
+deploy	Terraform apply	2026-12-16T23:25:55.7691163Z                   + "0.0.0.0/0",
+deploy	Terraform apply	2026-12-16T23:25:55.7691979Z                 ]
+deploy	Terraform apply	2026-12-16T23:25:55.7692862Z               + description      = "Allow outbound access for dnf and SSM agent"
+deploy	Terraform apply	2026-12-16T23:25:55.7693992Z               + from_port        = 0
+deploy	Terraform apply	2026-12-16T23:25:55.7694907Z               + ipv6_cidr_blocks = []
+deploy	Terraform apply	2026-12-16T23:25:55.7695754Z               + prefix_list_ids  = []
+deploy	Terraform apply	2026-12-16T23:25:55.7696767Z               + protocol         = "-1"
+deploy	Terraform apply	2026-12-16T23:25:55.7697739Z               + security_groups  = []
+deploy	Terraform apply	2026-12-16T23:25:55.7698444Z               + self             = false
+deploy	Terraform apply	2026-12-16T23:25:55.7699268Z               + to_port          = 0
+deploy	Terraform apply	2026-12-16T23:25:55.7699962Z             },
+deploy	Terraform apply	2026-12-16T23:25:55.7701119Z         ]
+deploy	Terraform apply	2026-12-16T23:25:55.7701799Z       + id                     = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7702614Z       + ingress                = [
+deploy	Terraform apply	2026-12-16T23:25:55.7703410Z           + {
+deploy	Terraform apply	2026-12-16T23:25:55.7704033Z               + cidr_blocks      = [
+deploy	Terraform apply	2026-12-16T23:25:55.7704867Z                   + "98.93.190.177/32",
+deploy	Terraform apply	2026-12-16T23:25:55.7705619Z                 ]
+deploy	Terraform apply	2026-12-16T23:25:55.7706302Z               + description      = "HTTP"
+deploy	Terraform apply	2026-12-16T23:25:55.7707182Z               + from_port        = 80
+deploy	Terraform apply	2026-12-16T23:25:55.7707952Z               + ipv6_cidr_blocks = []
+deploy	Terraform apply	2026-12-16T23:25:55.7708838Z               + prefix_list_ids  = []
+deploy	Terraform apply	2026-12-16T23:25:55.7709712Z               + protocol         = "tcp"
+deploy	Terraform apply	2026-12-16T23:25:55.7710973Z               + security_groups  = []
+deploy	Terraform apply	2026-12-16T23:25:55.7711784Z               + self             = false
+deploy	Terraform apply	2026-12-16T23:25:55.7712653Z               + to_port          = 80
+deploy	Terraform apply	2026-12-16T23:25:55.7713352Z             },
+deploy	Terraform apply	2026-12-16T23:25:55.7714017Z         ]
+deploy	Terraform apply	2026-12-16T23:25:55.7714660Z       + name                   = "final-dev-web"
+deploy	Terraform apply	2026-12-16T23:25:55.7715765Z       + name_prefix            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7716707Z       + owner_id               = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7717516Z       + revoke_rules_on_delete = false
+deploy	Terraform apply	2026-12-16T23:25:55.7718394Z       + tags                   = {
+deploy	Terraform apply	2026-12-16T23:25:55.7719189Z           + "Name" = "final-dev-web-sg"
+deploy	Terraform apply	2026-12-16T23:25:55.7720071Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7720746Z       + tags_all               = {
+deploy	Terraform apply	2026-12-16T23:25:55.7721549Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7722413Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7723270Z           + "Name"        = "final-dev-web-sg"
+deploy	Terraform apply	2026-12-16T23:25:55.7724114Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7725106Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7725971Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7726684Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7727399Z       + vpc_id                 = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7728260Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7728660Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7729182Z   # module.app.aws_subnet.public["a"] will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7730149Z   + resource "aws_subnet" "public" {
+deploy	Terraform apply	2026-12-16T23:25:55.7731085Z       + arn                                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7732140Z       + assign_ipv6_address_on_creation                = false
+deploy	Terraform apply	2026-12-16T23:25:55.7733189Z       + availability_zone                              = "us-east-1a"
+deploy	Terraform apply	2026-12-16T23:25:55.7734484Z       + availability_zone_id                           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7735655Z       + cidr_block                                     = "10.40.1.0/24"
+deploy	Terraform apply	2026-12-16T23:25:55.7736877Z       + enable_dns64                                   = false
+deploy	Terraform apply	2026-12-16T23:25:55.7737914Z       + enable_resource_name_dns_a_record_on_launch    = false
+deploy	Terraform apply	2026-12-16T23:25:55.7738955Z       + enable_resource_name_dns_aaaa_record_on_launch = false
+deploy	Terraform apply	2026-12-16T23:25:55.7740177Z       + id                                             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7741930Z       + ipv6_cidr_block_association_id                 = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7743154Z       + ipv6_native                                    = false
+deploy	Terraform apply	2026-12-16T23:25:55.7744352Z       + map_public_ip_on_launch                        = false
+deploy	Terraform apply	2026-12-16T23:25:55.7745416Z       + owner_id                                       = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7746747Z       + private_dns_hostname_type_on_launch            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7747923Z       + tags                                           = {
+deploy	Terraform apply	2026-12-16T23:25:55.7748850Z           + "Name" = "final-dev-public-a"
+deploy	Terraform apply	2026-12-16T23:25:55.7749797Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7750504Z       + tags_all                                       = {
+deploy	Terraform apply	2026-12-16T23:25:55.7751497Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7752329Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7753080Z           + "Name"        = "final-dev-public-a"
+deploy	Terraform apply	2026-12-16T23:25:55.7754081Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7755101Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7756087Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7756899Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7757673Z       + vpc_id                                         = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7758755Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7759114Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7759465Z   # module.app.aws_subnet.public["b"] will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7760345Z   + resource "aws_subnet" "public" {
+deploy	Terraform apply	2026-12-16T23:25:55.7761052Z       + arn                                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7762398Z       + assign_ipv6_address_on_creation                = false
+deploy	Terraform apply	2026-12-16T23:25:55.7763424Z       + availability_zone                              = "us-east-1b"
+deploy	Terraform apply	2026-12-16T23:25:55.7764517Z       + availability_zone_id                           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7765527Z       + cidr_block                                     = "10.40.2.0/24"
+deploy	Terraform apply	2026-12-16T23:25:55.7766425Z       + enable_dns64                                   = false
+deploy	Terraform apply	2026-12-16T23:25:55.7767282Z       + enable_resource_name_dns_a_record_on_launch    = false
+deploy	Terraform apply	2026-12-16T23:25:55.7768225Z       + enable_resource_name_dns_aaaa_record_on_launch = false
+deploy	Terraform apply	2026-12-16T23:25:55.7769156Z       + id                                             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7770254Z       + ipv6_cidr_block_association_id                 = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7771322Z       + ipv6_native                                    = false
+deploy	Terraform apply	2026-12-16T23:25:55.7772281Z       + map_public_ip_on_launch                        = false
+deploy	Terraform apply	2026-12-16T23:25:55.7773246Z       + owner_id                                       = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7774377Z       + private_dns_hostname_type_on_launch            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7775373Z       + tags                                           = {
+deploy	Terraform apply	2026-12-16T23:25:55.7776092Z           + "Name" = "final-dev-public-b"
+deploy	Terraform apply	2026-12-16T23:25:55.7776719Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7777254Z       + tags_all                                       = {
+deploy	Terraform apply	2026-12-16T23:25:55.7777972Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7778572Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7779223Z           + "Name"        = "final-dev-public-b"
+deploy	Terraform apply	2026-12-16T23:25:55.7779942Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7780607Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7781323Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7781930Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7782526Z       + vpc_id                                         = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7783331Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7783592Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7783886Z   # module.app.aws_vpc.main will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7784600Z   + resource "aws_vpc" "main" {
+deploy	Terraform apply	2026-12-16T23:25:55.7785288Z       + arn                                  = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7786493Z       + cidr_block                           = "10.40.0.0/16"
+deploy	Terraform apply	2026-12-16T23:25:55.7787397Z       + default_network_acl_id               = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7788357Z       + default_route_table_id               = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7789307Z       + default_security_group_id            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7790236Z       + dhcp_options_id                      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7791154Z       + enable_dns_hostnames                 = true
+deploy	Terraform apply	2026-12-16T23:25:55.7792001Z       + enable_dns_support                   = true
+deploy	Terraform apply	2026-12-16T23:25:55.7792953Z       + enable_network_address_usage_metrics = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7793969Z       + id                                   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7794985Z       + instance_tenancy                     = "default"
+deploy	Terraform apply	2026-12-16T23:25:55.7795911Z       + ipv6_association_id                  = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7796905Z       + ipv6_cidr_block                      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7797889Z       + ipv6_cidr_block_network_border_group = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7798892Z       + main_route_table_id                  = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7799795Z       + owner_id                             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7801470Z       + tags                                 = {
+deploy	Terraform apply	2026-12-16T23:25:55.7802247Z           + "Name" = "final-dev-vpc"
+deploy	Terraform apply	2026-12-16T23:25:55.7802907Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7803455Z       + tags_all                             = {
+deploy	Terraform apply	2026-12-16T23:25:55.7804732Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7805382Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7805963Z           + "Name"        = "final-dev-vpc"
+deploy	Terraform apply	2026-12-16T23:25:55.7806692Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7807400Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7808142Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7808795Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7809283Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7809522Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7809740Z Plan: 11 to add, 0 to change, 0 to destroy.
+deploy	Terraform apply	2026-12-16T23:25:55.7810207Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7810412Z Changes to Outputs:
+deploy	Terraform apply	2026-12-16T23:25:55.7811106Z   + alarm_name          = "final-project-dev-backend-status"
+deploy	Terraform apply	2026-12-16T23:25:55.7812059Z   + backend_instance_id = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7812935Z   + backend_public_ip   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7813441Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7814504Z ─────────────────────────────────────────────────────────────────────────────
+deploy	Terraform apply	2026-12-16T23:25:55.7815257Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7815503Z Saved the plan to: tfplan
+deploy	Terraform apply	2026-12-16T23:25:55.7815894Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7816415Z To perform exactly these actions, run the following command to apply:
+deploy	Terraform apply	2026-12-16T23:25:55.7817464Z     terraform apply "tfplan"
+deploy	Terraform apply	2026-12-16T23:26:02.8963509Z module.app.aws_vpc.main: Creating...
+deploy	Terraform apply	2026-12-16T23:26:12.8980760Z module.app.aws_vpc.main: Still creating... [10s elapsed]
+deploy	Terraform apply	2026-12-16T23:26:14.7502566Z module.app.aws_vpc.main: Creation complete after 12s [id=vpc-078a1ebef02676554]
+deploy	Terraform apply	2026-12-16T23:26:14.7717737Z module.app.aws_internet_gateway.main: Creating...
+deploy	Terraform apply	2026-12-16T23:26:14.7784750Z module.app.aws_subnet.public["b"]: Creating...
+deploy	Terraform apply	2026-12-16T23:26:14.7805197Z module.app.aws_security_group.web: Creating...
+deploy	Terraform apply	2026-12-16T23:26:14.7806726Z module.app.aws_subnet.public["a"]: Creating...
+deploy	Terraform apply	2026-12-16T23:26:15.1980647Z module.app.aws_internet_gateway.main: Creation complete after 0s [id=igw-0c93ce80210b49fad]
+deploy	Terraform apply	2026-12-16T23:26:15.2113309Z module.app.aws_route_table.public: Creating...
+deploy	Terraform apply	2026-12-16T23:26:15.3386377Z module.app.aws_subnet.public["b"]: Creation complete after 0s [id=subnet-0ce7d00a32231887c]
+deploy	Terraform apply	2026-12-16T23:26:15.3853485Z module.app.aws_subnet.public["a"]: Creation complete after 0s [id=subnet-053e7595d9385de83]
+deploy	Terraform apply	2026-12-16T23:26:16.1565624Z module.app.aws_route_table.public: Creation complete after 1s [id=rtb-0f630630f28300a91]
+deploy	Terraform apply	2026-12-16T23:26:16.1631986Z module.app.aws_route_table_association.public["b"]: Creating...
+deploy	Terraform apply	2026-12-16T23:26:16.1653851Z module.app.aws_route_table_association.public["a"]: Creating...
+deploy	Terraform apply	2026-12-16T23:26:16.4701661Z module.app.aws_route_table_association.public["b"]: Creation complete after 0s [id=rtbassoc-0058dd7bebd92a688]
+deploy	Terraform apply	2026-12-16T23:26:16.5224542Z module.app.aws_route_table_association.public["a"]: Creation complete after 1s [id=rtbassoc-0ea1dfb48eed2bbf8]
+deploy	Terraform apply	2026-12-16T23:26:17.2992482Z module.app.aws_security_group.web: Creation complete after 2s [id=sg-04a63691dc59f0d2f]
+deploy	Terraform apply	2026-12-16T23:26:17.3156178Z module.app.aws_instance.web[0]: Creating...
+deploy	Terraform apply	2026-12-16T23:26:27.3219099Z module.app.aws_instance.web[0]: Still creating... [10s elapsed]
+deploy	Terraform apply	2026-12-16T23:26:30.0709842Z module.app.aws_instance.web[0]: Creation complete after 13s [id=i-0420fb16a040a24a1]
+deploy	Terraform apply	2026-12-16T23:26:30.0852522Z aws_cloudwatch_metric_alarm.backend_status: Creating...
+deploy	Terraform apply	2026-12-16T23:26:30.0880525Z module.app.aws_cloudwatch_metric_alarm.cpu_high[0]: Creating...
+deploy	Terraform apply	2026-12-16T23:26:30.2377612Z module.app.aws_cloudwatch_metric_alarm.cpu_high[0]: Creation complete after 0s [id=final-dev-cpu-high-0]
+deploy	Terraform apply	2026-12-16T23:26:30.2989704Z aws_cloudwatch_metric_alarm.backend_status: Creation complete after 0s [id=final-project-dev-backend-status]
+deploy	Terraform apply	2026-12-16T23:26:30.4785154Z 
+deploy	Terraform apply	2026-12-16T23:26:30.4786354Z Apply complete! Resources: 11 added, 0 changed, 0 destroyed.
+deploy	Terraform apply	2026-12-16T23:26:30.4787059Z 
+deploy	Terraform apply	2026-12-16T23:26:30.4787254Z Outputs:
+deploy	Terraform apply	2026-12-16T23:26:30.4787527Z 
+deploy	Terraform apply	2026-12-16T23:26:30.4787893Z alarm_name = "final-project-dev-backend-status"
+deploy	Terraform apply	2026-12-16T23:26:30.4802401Z backend_instance_id = "i-0420fb16a040a24a1"
+deploy	Terraform apply	2026-12-16T23:26:30.4803503Z backend_public_ip = "98.91.28.255"
+deploy	Converge the backend with Ansible	﻿2026-12-16T23:26:34.2143907Z ##[group]Run bash ../scripts/wait-ssm.sh 1
+deploy	Converge the backend with Ansible	2026-12-16T23:26:34.2144573Z ^[[36;1mbash ../scripts/wait-ssm.sh 1^[[0m
+deploy	Converge the backend with Ansible	2026-12-16T23:26:34.2145325Z ^[[36;1mfor i in $(seq 1 30); do ansible -i inventory/ role_api -m ansible.builtin.ping && break; sleep 10; done^[[0m
+deploy	Converge the backend with Ansible	2026-12-16T23:26:34.2146196Z ^[[36;1mansible-playbook -i inventory/ site.yml -l role_api^[[0m
+deploy	Converge the backend with Ansible	2026-12-16T23:26:34.2149476Z shell: /usr/bin/bash -e {0}
+deploy	Converge the backend with Ansible	2026-12-16T23:26:34.2149841Z env:
+deploy	Converge the backend with Ansible	2026-12-16T23:26:34.2150140Z   CLUSTER: acs730-final
+deploy	Converge the backend with Ansible	2026-12-16T23:26:34.2150469Z   NS: final
+deploy	Converge the backend with Ansible	2026-12-16T23:26:34.2150758Z   DEPLOYMENT: frontend
+deploy	Converge the backend with Ansible	2026-12-16T23:26:34.2151161Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Converge the backend with Ansible	2026-12-16T23:26:34.2151651Z   AWS_DEFAULT_REGION: us-east-1
+deploy	Converge the backend with Ansible	2026-12-16T23:26:34.2152000Z ##[endgroup]
+deploy	Converge the backend with Ansible	2026-12-16T23:26:35.5367681Z 1 instance(s) online
+deploy	Converge the backend with Ansible	2026-12-16T23:26:35.9624998Z [WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+deploy	Converge the backend with Ansible	2026-12-16T23:26:36.4528942Z [DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' 
+deploy	Converge the backend with Ansible	2026-12-16T23:26:36.4530760Z instead. This feature will be removed from amazon.aws in a release after 
+deploy	Converge the backend with Ansible	2026-12-16T23:26:36.4531550Z 2026-12-01. Deprecation warnings can be disabled by setting 
+deploy	Converge the backend with Ansible	2026-12-16T23:26:36.4532381Z deprecation_warnings=False in ansible.cfg.
+deploy	Converge the backend with Ansible	2026-12-16T23:26:37.7516173Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Converge the backend with Ansible	2026-12-16T23:26:41.2625023Z i-0420fb16a040a24a1 | SUCCESS => {
+deploy	Converge the backend with Ansible	2026-12-16T23:26:41.2626118Z     "changed": false,
+deploy	Converge the backend with Ansible	2026-12-16T23:26:41.2626909Z     "ping": "pong"
+deploy	Converge the backend with Ansible	2026-12-16T23:26:41.2627531Z }
+deploy	Converge the backend with Ansible	2026-12-16T23:26:42.1051160Z [WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+deploy	Converge the backend with Ansible	2026-12-16T23:26:42.6371629Z [DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' 
+deploy	Converge the backend with Ansible	2026-12-16T23:26:42.6373498Z instead. This feature will be removed from amazon.aws in a release after 
+deploy	Converge the backend with Ansible	2026-12-16T23:26:42.6374991Z 2026-12-01. Deprecation warnings can be disabled by setting 
+deploy	Converge the backend with Ansible	2026-12-16T23:26:42.6376182Z deprecation_warnings=False in ansible.cfg.
+deploy	Converge the backend with Ansible	2026-12-16T23:26:44.0363068Z 
+deploy	Converge the backend with Ansible	2026-12-16T23:26:44.0403180Z PLAY [Configure the Assignment 2 web servers] **********************************
+deploy	Converge the backend with Ansible	2026-12-16T23:26:44.0405163Z 
+deploy	Converge the backend with Ansible	2026-12-16T23:26:44.0405815Z TASK [Gathering Facts] *********************************************************
+deploy	Converge the backend with Ansible	2026-12-16T23:26:44.0582778Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Converge the backend with Ansible	2026-12-16T23:26:48.4162811Z ok: [i-0420fb16a040a24a1]
+deploy	Converge the backend with Ansible	2026-12-16T23:26:48.4163566Z 
+deploy	Converge the backend with Ansible	2026-12-16T23:26:48.4164352Z TASK [webserver : Install the packages the application needs] ******************
+deploy	Converge the backend with Ansible	2026-12-16T23:26:48.4446831Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Converge the backend with Ansible	2026-12-16T23:27:18.1447343Z ok: [i-0420fb16a040a24a1]
+deploy	Converge the backend with Ansible	2026-12-16T23:27:18.1502557Z 
+deploy	Converge the backend with Ansible	2026-12-16T23:27:18.1503812Z TASK [webserver : Create the unprivileged service account] *********************
+deploy	Converge the backend with Ansible	2026-12-16T23:27:18.1788657Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Converge the backend with Ansible	2026-12-16T23:27:21.9283027Z changed: [i-0420fb16a040a24a1]
+deploy	Converge the backend with Ansible	2026-12-16T23:27:21.9301901Z 
+deploy	Converge the backend with Ansible	2026-12-16T23:27:21.9303040Z TASK [webserver : Create the application directory] ****************************
+deploy	Converge the backend with Ansible	2026-12-16T23:27:21.9567838Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Converge the backend with Ansible	2026-12-16T23:27:24.7097364Z changed: [i-0420fb16a040a24a1]
+deploy	Converge the backend with Ansible	2026-12-16T23:27:24.7098169Z 
+deploy	Converge the backend with Ansible	2026-12-16T23:27:24.7099070Z TASK [webserver : Render the landing page from a template] *********************
+deploy	Converge the backend with Ansible	2026-12-16T23:27:24.7359634Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Converge the backend with Ansible	2026-12-16T23:27:28.5889743Z changed: [i-0420fb16a040a24a1]
+deploy	Converge the backend with Ansible	2026-12-16T23:27:28.5890837Z 
+deploy	Converge the backend with Ansible	2026-12-16T23:27:28.5891629Z TASK [webserver : Render the API response] *************************************
+deploy	Converge the backend with Ansible	2026-12-16T23:27:28.6149357Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Converge the backend with Ansible	2026-12-16T23:27:31.8758543Z changed: [i-0420fb16a040a24a1]
+deploy	Converge the backend with Ansible	2026-12-16T23:27:31.8770012Z 
+deploy	Converge the backend with Ansible	2026-12-16T23:27:31.8904794Z TASK [webserver : Install the systemd unit from a template] ********************
+deploy	Converge the backend with Ansible	2026-12-16T23:27:31.9002916Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Converge the backend with Ansible	2026-12-16T23:27:35.3784430Z changed: [i-0420fb16a040a24a1]
+deploy	Converge the backend with Ansible	2026-12-16T23:27:35.3785094Z 
+deploy	Converge the backend with Ansible	2026-12-16T23:27:35.3785439Z TASK [webserver : Enable the service and make sure it is running] **************
+deploy	Converge the backend with Ansible	2026-12-16T23:27:35.4150006Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Converge the backend with Ansible	2026-12-16T23:27:39.4719429Z changed: [i-0420fb16a040a24a1]
+deploy	Converge the backend with Ansible	2026-12-16T23:27:39.4725361Z 
+deploy	Converge the backend with Ansible	2026-12-16T23:27:39.4727036Z RUNNING HANDLER [webserver : Restart acs730-web] *******************************
+deploy	Converge the backend with Ansible	2026-12-16T23:27:39.4933447Z [WARNING]: Collection community.aws does not support Ansible version 2.15.3
+deploy	Converge the backend with Ansible	2026-12-16T23:27:42.7705260Z changed: [i-0420fb16a040a24a1]
+deploy	Converge the backend with Ansible	2026-12-16T23:27:42.7705912Z 
+deploy	Converge the backend with Ansible	2026-12-16T23:27:42.7706285Z PLAY RECAP *********************************************************************
+deploy	Converge the backend with Ansible	2026-12-16T23:27:42.7707462Z i-0420fb16a040a24a1        : ok=9    changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+deploy	Converge the backend with Ansible	2026-12-16T23:27:42.7708124Z 
+deploy	Build the image	﻿2026-12-16T23:27:42.9756634Z ##[group]Run docker build -t "final-frontend:sha-863df8a" final-project/app
+deploy	Build the image	2026-12-16T23:27:42.9758183Z ^[[36;1mdocker build -t "final-frontend:sha-863df8a" final-project/app^[[0m
+deploy	Build the image	2026-12-16T23:27:42.9762558Z shell: /usr/bin/bash -e {0}
+deploy	Build the image	2026-12-16T23:27:42.9763185Z env:
+deploy	Build the image	2026-12-16T23:27:42.9763688Z   CLUSTER: acs730-final
+deploy	Build the image	2026-12-16T23:27:42.9764218Z   NS: final
+deploy	Build the image	2026-12-16T23:27:42.9764692Z   DEPLOYMENT: frontend
+deploy	Build the image	2026-12-16T23:27:42.9765414Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Build the image	2026-12-16T23:27:42.9766317Z   AWS_DEFAULT_REGION: us-east-1
+deploy	Build the image	2026-12-16T23:27:42.9766967Z ##[endgroup]
+deploy	Build the image	2026-12-16T23:27:43.4503855Z #0 building with "default" instance using docker driver
+deploy	Build the image	2026-12-16T23:27:43.4504466Z 
+deploy	Build the image	2026-12-16T23:27:43.4504894Z #1 [internal] load build definition from Dockerfile
+deploy	Build the image	2026-12-16T23:27:43.4505698Z #1 transferring dockerfile: 641B done
+deploy	Build the image	2026-12-16T23:27:43.4506457Z #1 DONE 0.0s
+deploy	Build the image	2026-12-16T23:27:43.4506774Z 
+deploy	Build the image	2026-12-16T23:27:43.4507399Z #2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+deploy	Build the image	2026-12-16T23:27:43.4882171Z #2 DONE 0.2s
+deploy	Build the image	2026-12-16T23:27:43.5557444Z 
+deploy	Build the image	2026-12-16T23:27:43.5558974Z #3 [internal] load .dockerignore
+deploy	Build the image	2026-12-16T23:27:43.5560621Z #3 transferring context: 175B done
+deploy	Build the image	2026-12-16T23:27:43.5561854Z #3 DONE 0.0s
+deploy	Build the image	2026-12-16T23:27:43.5562593Z 
+deploy	Build the image	2026-12-16T23:27:43.5564716Z #4 [1/6] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+deploy	Build the image	2026-12-16T23:27:43.5568111Z #4 DONE 0.0s
+deploy	Build the image	2026-12-16T23:27:43.5568781Z 
+deploy	Build the image	2026-12-16T23:27:43.5569307Z #5 [internal] load build context
+deploy	Build the image	2026-12-16T23:27:43.5570217Z #5 transferring context: 960B done
+deploy	Build the image	2026-12-16T23:27:43.5571599Z #5 DONE 0.0s
+deploy	Build the image	2026-12-16T23:27:43.5572330Z 
+deploy	Build the image	2026-12-16T23:27:43.5572761Z #6 [3/6] COPY requirements.txt ./
+deploy	Build the image	2026-12-16T23:27:43.5574306Z #6 CACHED
+deploy	Build the image	2026-12-16T23:27:43.5575004Z 
+deploy	Build the image	2026-12-16T23:27:43.5575692Z #7 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+deploy	Build the image	2026-12-16T23:27:43.5578393Z #7 CACHED
+deploy	Build the image	2026-12-16T23:27:43.5578881Z 
+deploy	Build the image	2026-12-16T23:27:43.5579557Z #8 [5/6] COPY app.py ./
+deploy	Build the image	2026-12-16T23:27:43.5580560Z #8 CACHED
+deploy	Build the image	2026-12-16T23:27:43.5581323Z 
+deploy	Build the image	2026-12-16T23:27:43.5581920Z #9 [2/6] WORKDIR /app
+deploy	Build the image	2026-12-16T23:27:43.5582854Z #9 CACHED
+deploy	Build the image	2026-12-16T23:27:43.5583566Z 
+deploy	Build the image	2026-12-16T23:27:43.5584548Z #10 [6/6] RUN useradd --system --no-create-home --uid 10001 appuser  && chown -R appuser:appuser /app
+deploy	Build the image	2026-12-16T23:27:43.5634759Z #10 CACHED
+deploy	Build the image	2026-12-16T23:27:43.5637956Z 
+deploy	Build the image	2026-12-16T23:27:43.5638582Z #11 exporting to image
+deploy	Build the image	2026-12-16T23:27:43.5639305Z #11 exporting layers done
+deploy	Build the image	2026-12-16T23:27:43.5640403Z #11 writing image sha256:a8cd895f2f4802b2217daa52b02aac7350169114b62bc5c87b14157113fa504a done
+deploy	Build the image	2026-12-16T23:27:43.5641861Z #11 naming to docker.io/library/final-frontend:sha-863df8a done
+deploy	Build the image	2026-12-16T23:27:43.5642828Z #11 DONE 0.0s
+deploy	Load the image into the kind cluster	﻿2026-12-16T23:27:43.5758411Z ##[group]Run kind load docker-image "final-frontend:sha-863df8a" --name "$CLUSTER"
+deploy	Load the image into the kind cluster	2026-12-16T23:27:43.5759955Z ^[[36;1mkind load docker-image "final-frontend:sha-863df8a" --name "$CLUSTER"^[[0m
+deploy	Load the image into the kind cluster	2026-12-16T23:27:43.5765746Z shell: /usr/bin/bash -e {0}
+deploy	Load the image into the kind cluster	2026-12-16T23:27:43.5766392Z env:
+deploy	Load the image into the kind cluster	2026-12-16T23:27:43.5766915Z   CLUSTER: acs730-final
+deploy	Load the image into the kind cluster	2026-12-16T23:27:43.5767433Z   NS: final
+deploy	Load the image into the kind cluster	2026-12-16T23:27:43.5767947Z   DEPLOYMENT: frontend
+deploy	Load the image into the kind cluster	2026-12-16T23:27:43.5768677Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Load the image into the kind cluster	2026-12-16T23:27:43.5769588Z   AWS_DEFAULT_REGION: us-east-1
+deploy	Load the image into the kind cluster	2026-12-16T23:27:43.5770244Z ##[endgroup]
+deploy	Load the image into the kind cluster	2026-12-16T23:27:43.9075948Z Image: "final-frontend:sha-863df8a" with ID "sha256:a8cd895f2f4802b2217daa52b02aac7350169114b62bc5c87b14157113fa504a" not yet present on node "acs730-final-control-plane", loading...
+deploy	Apply the manifests	﻿2026-12-16T23:27:51.7722946Z ##[group]Run BACKEND_IP=$(cat "$RUNNER_TEMP/backend_ip")
+deploy	Apply the manifests	2026-12-16T23:27:51.7724602Z ^[[36;1mBACKEND_IP=$(cat "$RUNNER_TEMP/backend_ip")^[[0m
+deploy	Apply the manifests	2026-12-16T23:27:51.7725550Z ^[[36;1mkubectl create configmap backend-config \^[[0m
+deploy	Apply the manifests	2026-12-16T23:27:51.7726694Z ^[[36;1m  --from-literal=BACKEND_URL="http://$BACKEND_IP" \^[[0m
+deploy	Apply the manifests	2026-12-16T23:27:51.7727796Z ^[[36;1m  --dry-run=client -o yaml | kubectl apply -n "$NS" -f -^[[0m
+deploy	Apply the manifests	2026-12-16T23:27:51.7729086Z ^[[36;1msed -e "s/IMAGE_TAG/sha-863df8a/g" -e "s/BACKEND_IP/$BACKEND_IP/" \^[[0m
+deploy	Apply the manifests	2026-12-16T23:27:51.7731134Z ^[[36;1m  final-project/k8s/deployment.yaml | kubectl apply -n "$NS" -f -^[[0m
+deploy	Apply the manifests	2026-12-16T23:27:51.7733387Z ^[[36;1mkubectl apply -n "$NS" -f final-project/k8s/service.yaml^[[0m
+deploy	Apply the manifests	2026-12-16T23:27:51.7738963Z shell: /usr/bin/bash -e {0}
+deploy	Apply the manifests	2026-12-16T23:27:51.7739716Z env:
+deploy	Apply the manifests	2026-12-16T23:27:51.7740276Z   CLUSTER: acs730-final
+deploy	Apply the manifests	2026-12-16T23:27:51.7741709Z   NS: final
+deploy	Apply the manifests	2026-12-16T23:27:51.7742238Z   DEPLOYMENT: frontend
+deploy	Apply the manifests	2026-12-16T23:27:51.7743529Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Apply the manifests	2026-12-16T23:27:51.7745076Z   AWS_DEFAULT_REGION: us-east-1
+deploy	Apply the manifests	2026-12-16T23:27:51.7746828Z ##[endgroup]
+deploy	Apply the manifests	2026-12-16T23:27:52.0762160Z configmap/backend-config created
+deploy	Apply the manifests	2026-12-16T23:27:52.2517300Z deployment.apps/frontend created
+deploy	Apply the manifests	2026-12-16T23:27:52.5285265Z service/frontend created
+deploy	Wait for the rollout (fail the job if it does not finish)	﻿2026-12-16T23:27:52.5420050Z ##[group]Run kubectl -n "$NS" rollout status "deployment/$DEPLOYMENT" --timeout=120s
+deploy	Wait for the rollout (fail the job if it does not finish)	2026-12-16T23:27:52.5421650Z ^[[36;1mkubectl -n "$NS" rollout status "deployment/$DEPLOYMENT" --timeout=120s^[[0m
+deploy	Wait for the rollout (fail the job if it does not finish)	2026-12-16T23:27:52.5426267Z shell: /usr/bin/bash -e {0}
+deploy	Wait for the rollout (fail the job if it does not finish)	2026-12-16T23:27:52.5426907Z env:
+deploy	Wait for the rollout (fail the job if it does not finish)	2026-12-16T23:27:52.5427384Z   CLUSTER: acs730-final
+deploy	Wait for the rollout (fail the job if it does not finish)	2026-12-16T23:27:52.5427942Z   NS: final
+deploy	Wait for the rollout (fail the job if it does not finish)	2026-12-16T23:27:52.5428429Z   DEPLOYMENT: frontend
+deploy	Wait for the rollout (fail the job if it does not finish)	2026-12-16T23:27:52.5429133Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Wait for the rollout (fail the job if it does not finish)	2026-12-16T23:27:52.5429997Z   AWS_DEFAULT_REGION: us-east-1
+deploy	Wait for the rollout (fail the job if it does not finish)	2026-12-16T23:27:52.5430610Z ##[endgroup]
+deploy	Wait for the rollout (fail the job if it does not finish)	2026-12-16T23:27:52.7419450Z Waiting for deployment "frontend" rollout to finish: 0 of 2 updated replicas are available...
+deploy	Wait for the rollout (fail the job if it does not finish)	2026-12-16T23:27:55.1708171Z Waiting for deployment "frontend" rollout to finish: 1 of 2 updated replicas are available...
+deploy	Wait for the rollout (fail the job if it does not finish)	2026-12-16T23:27:55.2929000Z deployment "frontend" successfully rolled out
+deploy	Smoke test (from frontend to backend)	﻿2026-12-16T23:27:55.3071900Z ##[group]Run body=$(curl -fsS --retry 5 --retry-delay 2 http://localhost:30090/status)
+deploy	Smoke test (from frontend to backend)	2026-12-16T23:27:55.3073498Z ^[[36;1mbody=$(curl -fsS --retry 5 --retry-delay 2 http://localhost:30090/status)^[[0m
+deploy	Smoke test (from frontend to backend)	2026-12-16T23:27:55.3074492Z ^[[36;1mecho "$body"^[[0m
+deploy	Smoke test (from frontend to backend)	2026-12-16T23:27:55.3075181Z ^[[36;1mecho "$body" | grep -q '"host"'^[[0m
+deploy	Smoke test (from frontend to backend)	2026-12-16T23:27:55.3082965Z shell: /usr/bin/bash -e {0}
+deploy	Smoke test (from frontend to backend)	2026-12-16T23:27:55.3083821Z env:
+deploy	Smoke test (from frontend to backend)	2026-12-16T23:27:55.3084528Z   CLUSTER: acs730-final
+deploy	Smoke test (from frontend to backend)	2026-12-16T23:27:55.3085283Z   NS: final
+deploy	Smoke test (from frontend to backend)	2026-12-16T23:27:55.3085776Z   DEPLOYMENT: frontend
+deploy	Smoke test (from frontend to backend)	2026-12-16T23:27:55.3086844Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Smoke test (from frontend to backend)	2026-12-16T23:27:55.3087923Z   AWS_DEFAULT_REGION: us-east-1
+deploy	Smoke test (from frontend to backend)	2026-12-16T23:27:55.3088525Z ##[endgroup]
+deploy	Smoke test (from frontend to backend)	2026-12-16T23:27:55.3926165Z {"backend":{"build":"pipeline","host":"ip-10-40-1-58","port":80,"service":"backend"},"frontend":"sha-863df8a"}
+deploy	What is running now	﻿2026-12-16T23:27:55.4011477Z ##[group]Run kubectl -n "$NS" get deployment,pods -o wide
+deploy	What is running now	2026-12-16T23:27:55.4012441Z ^[[36;1mkubectl -n "$NS" get deployment,pods -o wide^[[0m
+deploy	What is running now	2026-12-16T23:27:55.4013082Z ^[[36;1mkubectl -n "$NS" rollout history "deployment/$DEPLOYMENT" | tail -5^[[0m
+deploy	What is running now	2026-12-16T23:27:55.4016175Z shell: /usr/bin/bash -e {0}
+deploy	What is running now	2026-12-16T23:27:55.4016560Z env:
+deploy	What is running now	2026-12-16T23:27:55.4016843Z   CLUSTER: acs730-final
+deploy	What is running now	2026-12-16T23:27:55.4017161Z   NS: final
+deploy	What is running now	2026-12-16T23:27:55.4017451Z   DEPLOYMENT: frontend
+deploy	What is running now	2026-12-16T23:27:55.4017850Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	What is running now	2026-12-16T23:27:55.4018329Z   AWS_DEFAULT_REGION: us-east-1
+deploy	What is running now	2026-12-16T23:27:55.4018690Z ##[endgroup]
+deploy	What is running now	2026-12-16T23:27:55.4835930Z NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                       SELECTOR
+deploy	What is running now	2026-12-16T23:27:55.4838409Z deployment.apps/frontend   2/2     2            2           3s    frontend     final-frontend:sha-863df8a   app=frontend
+deploy	What is running now	2026-12-16T23:27:55.4841079Z 
+deploy	What is running now	2026-12-16T23:27:55.4872967Z NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE                         NOMINATED NODE   READINESS GATES
+deploy	What is running now	2026-12-16T23:27:55.4876957Z pod/frontend-54d69b6c8b-swd4t   1/1     Running   0          3s    10.244.0.5   acs730-final-control-plane   <none>           <none>
+deploy	What is running now	2026-12-16T23:27:55.4881117Z pod/frontend-54d69b6c8b-xdwz9   1/1     Running   0          3s    10.244.0.6   acs730-final-control-plane   <none>           <none>
+deploy	What is running now	2026-12-16T23:27:55.6027655Z deployment.apps/frontend 
+deploy	What is running now	2026-12-16T23:27:55.6031325Z REVISION  CHANGE-CAUSE
+deploy	What is running now	2026-12-16T23:27:55.6032291Z 1         <none>
+deploy	What is running now	2026-12-16T23:27:55.6032772Z 
+deploy	Post Run actions/checkout@v4	﻿2026-12-16T23:27:55.6225830Z Post job cleanup.
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.7815232Z [command]/usr/bin/git version
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.7886546Z git version 2.50.1
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.7940762Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/4afa43a9-87ee-449a-a630-3def4dfd77bb/.gitconfig'
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.7961339Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/4afa43a9-87ee-449a-a630-3def4dfd77bb' before making global git config changes
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.7964061Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.7968251Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.8038552Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.8098733Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.8557386Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.8610186Z http.https://github.com/.extraheader
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.8629732Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.8717176Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.9282802Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Post Run actions/checkout@v4	2026-12-16T23:27:55.9366223Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Complete job	﻿2026-12-16T23:27:56.0090359Z Cleaning up orphan processes
+deploy	Complete job	2026-12-16T23:27:56.1137108Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,7 @@
+tfsec	fail	5s	https://github.com/Reios0/acs730-coursework/actions/runs/49938477149/job/153920017834	
+validate	pass	17s	https://github.com/Reios0/acs730-coursework/actions/runs/49938477149/job/153920018637	
+{"mergeStateStatus":"BLOCKED","number":24,"title":"Demo: scan should block this"}
+== merge attempt ==
+X Pull request Reios0/acs730-coursework#24 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.

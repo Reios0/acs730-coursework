@@ -1,0 +1,445 @@
+== module call ==
+24:module "app" {
+25:  source      = "../modules"
+== apply log ==
+deploy	Terraform apply	﻿2026-12-16T23:25:33.3679292Z ##[group]Run export TF_VAR_client_cidr="$(curl -s https://checkip.amazonaws.com | tr -d '\n')/32"
+deploy	Terraform apply	2026-12-16T23:25:33.3682864Z ^[[36;1mexport TF_VAR_client_cidr="$(curl -s https://checkip.amazonaws.com | tr -d '\n')/32"^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.3685371Z ^[[36;1mterraform init -input=false^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.3687276Z ^[[36;1mterraform plan -input=false -no-color -out=tfplan^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.3689434Z ^[[36;1mterraform apply -input=false -no-color tfplan^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.3691894Z ^[[36;1mterraform output -raw backend_public_ip > "$RUNNER_TEMP/backend_ip"^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.3698923Z shell: /usr/bin/bash -e {0}
+deploy	Terraform apply	2026-12-16T23:25:33.3700828Z env:
+deploy	Terraform apply	2026-12-16T23:25:33.3702730Z   CLUSTER: acs730-final
+deploy	Terraform apply	2026-12-16T23:25:33.3704054Z   NS: final
+deploy	Terraform apply	2026-12-16T23:25:33.3705198Z   DEPLOYMENT: frontend
+deploy	Terraform apply	2026-12-16T23:25:33.3706734Z   KUBECONFIG: /home/ec2-user/.kube/final-deployer.conf
+deploy	Terraform apply	2026-12-16T23:25:33.3708562Z   AWS_DEFAULT_REGION: us-east-1
+deploy	Terraform apply	2026-12-16T23:25:33.3709954Z ##[endgroup]
+deploy	Terraform apply	2026-12-16T23:25:33.4591841Z ^[[0m^[[1mInitializing the backend...^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.5667127Z ^[[0m^[[32m
+deploy	Terraform apply	2026-12-16T23:25:33.5670333Z Successfully configured the backend "s3"! Terraform will automatically
+deploy	Terraform apply	2026-12-16T23:25:33.5675418Z use this backend unless the backend configuration changes.^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.6573266Z ^[[0m^[[1mInitializing modules...^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.6606023Z - app in ../modules
+deploy	Terraform apply	2026-12-16T23:25:33.6610464Z ^[[0m^[[1mInitializing provider plugins...^[[0m
+deploy	Terraform apply	2026-12-16T23:25:33.6614292Z - Reusing previous version of hashicorp/aws from the dependency lock file
+deploy	Terraform apply	2026-12-16T23:25:33.7402575Z - Installing hashicorp/aws v5.100.0...
+deploy	Terraform apply	2026-12-16T23:25:48.6950925Z - Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+deploy	Terraform apply	2026-12-16T23:25:48.6953582Z 
+deploy	Terraform apply	2026-12-16T23:25:48.6976772Z ^[[0m^[[1m^[[32mTerraform has been successfully initialized!^[[0m^[[32m^[[0m
+deploy	Terraform apply	2026-12-16T23:25:48.6996335Z ^[[0m^[[32m
+deploy	Terraform apply	2026-12-16T23:25:48.7002574Z You may now begin working with Terraform. Try running "terraform plan" to see
+deploy	Terraform apply	2026-12-16T23:25:48.7004887Z any changes that are required for your infrastructure. All Terraform commands
+deploy	Terraform apply	2026-12-16T23:25:48.7006799Z should now work.
+deploy	Terraform apply	2026-12-16T23:25:48.7007416Z 
+deploy	Terraform apply	2026-12-16T23:25:48.7008155Z If you ever set or change modules or backend configuration for Terraform,
+deploy	Terraform apply	2026-12-16T23:25:48.7010126Z rerun this command to reinitialize your working directory. If you forget, other
+deploy	Terraform apply	2026-12-16T23:25:48.7012333Z commands will detect it and remind you to do so if necessary.^[[0m
+deploy	Terraform apply	2026-12-16T23:25:55.0271729Z data.aws_ssm_parameter.db_password: Reading...
+deploy	Terraform apply	2026-12-16T23:25:55.0307133Z module.app.data.aws_ami.al2023: Reading...
+deploy	Terraform apply	2026-12-16T23:25:55.1047852Z data.aws_ssm_parameter.db_password: Read complete after 0s [id=/acs730/final-project/dev/db_password]
+deploy	Terraform apply	2026-12-16T23:25:55.4461266Z module.app.data.aws_ami.al2023: Read complete after 0s [id=ami-0e44ec6b0201b9709]
+deploy	Terraform apply	2026-12-16T23:25:55.7448617Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7459405Z Terraform used the selected providers to generate the following execution
+deploy	Terraform apply	2026-12-16T23:25:55.7469795Z plan. Resource actions are indicated with the following symbols:
+deploy	Terraform apply	2026-12-16T23:25:55.7498007Z   + create
+deploy	Terraform apply	2026-12-16T23:25:55.7501766Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7503041Z Terraform will perform the following actions:
+deploy	Terraform apply	2026-12-16T23:25:55.7504185Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7504896Z   # aws_cloudwatch_metric_alarm.backend_status will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7506151Z   + resource "aws_cloudwatch_metric_alarm" "backend_status" {
+deploy	Terraform apply	2026-12-16T23:25:55.7507361Z       + actions_enabled                       = true
+deploy	Terraform apply	2026-12-16T23:25:55.7508798Z       + alarm_description                     = "Backend VM failed an EC2 system or instance status check"
+deploy	Terraform apply	2026-12-16T23:25:55.7510437Z       + alarm_name                            = "final-project-dev-backend-status"
+deploy	Terraform apply	2026-12-16T23:25:55.7511670Z       + arn                                   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7512943Z       + comparison_operator                   = "GreaterThanThreshold"
+deploy	Terraform apply	2026-12-16T23:25:55.7515358Z       + dimensions                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7517739Z       + evaluate_low_sample_count_percentiles = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7519035Z       + evaluation_periods                    = 2
+deploy	Terraform apply	2026-12-16T23:25:55.7520049Z       + id                                    = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7521144Z       + metric_name                           = "StatusCheckFailed"
+deploy	Terraform apply	2026-12-16T23:25:55.7522135Z       + namespace                             = "AWS/EC2"
+deploy	Terraform apply	2026-12-16T23:25:55.7528507Z       + period                                = 60
+deploy	Terraform apply	2026-12-16T23:25:55.7529323Z       + statistic                             = "Maximum"
+deploy	Terraform apply	2026-12-16T23:25:55.7530097Z       + tags_all                              = {
+deploy	Terraform apply	2026-12-16T23:25:55.7530817Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7531462Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7532084Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7532722Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7533361Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7533887Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7534364Z       + threshold                             = 0
+deploy	Terraform apply	2026-12-16T23:25:55.7535138Z       + treat_missing_data                    = "missing"
+deploy	Terraform apply	2026-12-16T23:25:55.7535876Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7536147Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7536613Z   # module.app.aws_cloudwatch_metric_alarm.cpu_high[0] will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7537699Z   + resource "aws_cloudwatch_metric_alarm" "cpu_high" {
+deploy	Terraform apply	2026-12-16T23:25:55.7538458Z       + actions_enabled                       = true
+deploy	Terraform apply	2026-12-16T23:25:55.7539297Z       + alarm_name                            = "final-dev-cpu-high-0"
+deploy	Terraform apply	2026-12-16T23:25:55.7540219Z       + arn                                   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7541178Z       + comparison_operator                   = "GreaterThanThreshold"
+deploy	Terraform apply	2026-12-16T23:25:55.7542166Z       + dimensions                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7543324Z       + evaluate_low_sample_count_percentiles = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7544277Z       + evaluation_periods                    = 2
+deploy	Terraform apply	2026-12-16T23:25:55.7545081Z       + id                                    = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7545987Z       + metric_name                           = "CPUUtilization"
+deploy	Terraform apply	2026-12-16T23:25:55.7546880Z       + namespace                             = "AWS/EC2"
+deploy	Terraform apply	2026-12-16T23:25:55.7547727Z       + period                                = 120
+deploy	Terraform apply	2026-12-16T23:25:55.7549181Z       + statistic                             = "Average"
+deploy	Terraform apply	2026-12-16T23:25:55.7549972Z       + tags_all                              = {
+deploy	Terraform apply	2026-12-16T23:25:55.7550689Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7551377Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7552036Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7552750Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7553467Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7554057Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7554608Z       + threshold                             = 80
+deploy	Terraform apply	2026-12-16T23:25:55.7556107Z       + treat_missing_data                    = "missing"
+deploy	Terraform apply	2026-12-16T23:25:55.7556868Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7557125Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7557453Z   # module.app.aws_instance.web[0] will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7558250Z   + resource "aws_instance" "web" {
+deploy	Terraform apply	2026-12-16T23:25:55.7559007Z       + ami                                  = "ami-0e44ec6b0201b9709"
+deploy	Terraform apply	2026-12-16T23:25:55.7559938Z       + arn                                  = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7560748Z       + associate_public_ip_address          = true
+deploy	Terraform apply	2026-12-16T23:25:55.7561570Z       + availability_zone                    = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7562409Z       + cpu_core_count                       = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7563302Z       + cpu_threads_per_core                 = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7564261Z       + disable_api_stop                     = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7565666Z       + disable_api_termination              = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7566660Z       + ebs_optimized                        = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7567686Z       + enable_primary_ipv6                  = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7568737Z       + get_password_data                    = false
+deploy	Terraform apply	2026-12-16T23:25:55.7569575Z       + host_id                              = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7570563Z       + host_resource_group_arn              = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7571613Z       + iam_instance_profile                 = "LabInstanceProfile"
+deploy	Terraform apply	2026-12-16T23:25:55.7572510Z       + id                                   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7573388Z       + instance_initiated_shutdown_behavior = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7574323Z       + instance_lifecycle                   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7575280Z       + instance_state                       = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7576234Z       + instance_type                        = "t3.micro"
+deploy	Terraform apply	2026-12-16T23:25:55.7577171Z       + ipv6_address_count                   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7578192Z       + ipv6_addresses                       = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7579150Z       + key_name                             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7580059Z       + monitoring                           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7580999Z       + outpost_arn                          = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7581991Z       + password_data                        = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7583052Z       + placement_group                      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7584149Z       + placement_partition_number           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7585269Z       + primary_network_interface_id         = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7586323Z       + private_dns                          = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7587347Z       + private_ip                           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7588274Z       + public_dns                           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7589158Z       + public_ip                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7590138Z       + secondary_private_ips                = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7591596Z       + security_groups                      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7592511Z       + source_dest_check                    = true
+deploy	Terraform apply	2026-12-16T23:25:55.7593361Z       + spot_instance_request_id             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7594287Z       + subnet_id                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7595252Z       + tags                                 = {
+deploy	Terraform apply	2026-12-16T23:25:55.7595916Z           + "Name" = "final-dev-web-0"
+deploy	Terraform apply	2026-12-16T23:25:55.7596533Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7597029Z       + tags_all                             = {
+deploy	Terraform apply	2026-12-16T23:25:55.7597710Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7598350Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7599001Z           + "Name"        = "final-dev-web-0"
+deploy	Terraform apply	2026-12-16T23:25:55.7599750Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7601348Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7602127Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7602932Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7603547Z       + tenancy                              = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7604531Z       + user_data                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7605420Z       + user_data_base64                     = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7606242Z       + user_data_replace_on_change          = false
+deploy	Terraform apply	2026-12-16T23:25:55.7607121Z       + vpc_security_group_ids               = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7607798Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7611353Z       + capacity_reservation_specification (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7612571Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7612830Z       + cpu_options (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7613319Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7613612Z       + ebs_block_device (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7614066Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7614344Z       + enclave_options (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7614793Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7615101Z       + ephemeral_block_device (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7615659Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7615939Z       + instance_market_options (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7616418Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7616958Z       + maintenance_options (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7617736Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7617947Z       + metadata_options {
+deploy	Terraform apply	2026-12-16T23:25:55.7618775Z           + http_endpoint               = "enabled"
+deploy	Terraform apply	2026-12-16T23:25:55.7619927Z           + http_protocol_ipv6          = "disabled"
+deploy	Terraform apply	2026-12-16T23:25:55.7620762Z           + http_put_response_hop_limit = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7621601Z           + http_tokens                 = "required"
+deploy	Terraform apply	2026-12-16T23:25:55.7622401Z           + instance_metadata_tags      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7623150Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7623415Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7623681Z       + network_interface (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7624191Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7624465Z       + private_dns_name_options (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7625058Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7625266Z       + root_block_device {
+deploy	Terraform apply	2026-12-16T23:25:55.7625860Z           + delete_on_termination = true
+deploy	Terraform apply	2026-12-16T23:25:55.7626612Z           + device_name           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7627315Z           + encrypted             = true
+deploy	Terraform apply	2026-12-16T23:25:55.7628053Z           + iops                  = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7628810Z           + kms_key_id            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7629626Z           + tags_all              = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7630419Z           + throughput            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7631895Z           + volume_id             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7632829Z           + volume_size           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7633781Z           + volume_type           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7634606Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7635336Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7635737Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7636712Z   # module.app.aws_internet_gateway.main will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7637730Z   + resource "aws_internet_gateway" "main" {
+deploy	Terraform apply	2026-12-16T23:25:55.7638742Z       + arn      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7639598Z       + id       = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7640426Z       + owner_id = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7641332Z       + tags     = {
+deploy	Terraform apply	2026-12-16T23:25:55.7642040Z           + "Name" = "final-dev-igw"
+deploy	Terraform apply	2026-12-16T23:25:55.7642770Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7643476Z       + tags_all = {
+deploy	Terraform apply	2026-12-16T23:25:55.7644139Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7645007Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7645803Z           + "Name"        = "final-dev-igw"
+deploy	Terraform apply	2026-12-16T23:25:55.7646545Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7647399Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7648193Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7649004Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7649699Z       + vpc_id   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7650474Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7650869Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7651262Z   # module.app.aws_route_table.public will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7652223Z   + resource "aws_route_table" "public" {
+deploy	Terraform apply	2026-12-16T23:25:55.7653269Z       + arn              = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7654207Z       + id               = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7655122Z       + owner_id         = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7656127Z       + propagating_vgws = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7657036Z       + route            = [
+deploy	Terraform apply	2026-12-16T23:25:55.7658080Z           + {
+deploy	Terraform apply	2026-12-16T23:25:55.7658822Z               + cidr_block                 = "0.0.0.0/0"
+deploy	Terraform apply	2026-12-16T23:25:55.7659799Z               + gateway_id                 = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7660828Z                 # (11 unchanged attributes hidden)
+deploy	Terraform apply	2026-12-16T23:25:55.7661798Z             },
+deploy	Terraform apply	2026-12-16T23:25:55.7662376Z         ]
+deploy	Terraform apply	2026-12-16T23:25:55.7663117Z       + tags             = {
+deploy	Terraform apply	2026-12-16T23:25:55.7663880Z           + "Name" = "final-dev-public-rt"
+deploy	Terraform apply	2026-12-16T23:25:55.7664764Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7665459Z       + tags_all         = {
+deploy	Terraform apply	2026-12-16T23:25:55.7666227Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7667109Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7667941Z           + "Name"        = "final-dev-public-rt"
+deploy	Terraform apply	2026-12-16T23:25:55.7668731Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7669732Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7670572Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7671400Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7672070Z       + vpc_id           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7672859Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7673297Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7673839Z   # module.app.aws_route_table_association.public["a"] will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7675290Z   + resource "aws_route_table_association" "public" {
+deploy	Terraform apply	2026-12-16T23:25:55.7676320Z       + id             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7677277Z       + route_table_id = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7678176Z       + subnet_id      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7679116Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7679430Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7679989Z   # module.app.aws_route_table_association.public["b"] will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7681067Z   + resource "aws_route_table_association" "public" {
+deploy	Terraform apply	2026-12-16T23:25:55.7681913Z       + id             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7682665Z       + route_table_id = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7683604Z       + subnet_id      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7684324Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7684783Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7685188Z   # module.app.aws_security_group.web will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7686095Z   + resource "aws_security_group" "web" {
+deploy	Terraform apply	2026-12-16T23:25:55.7686887Z       + arn                    = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7687795Z       + description            = "HTTP only"
+deploy	Terraform apply	2026-12-16T23:25:55.7689018Z       + egress                 = [
+deploy	Terraform apply	2026-12-16T23:25:55.7689778Z           + {
+deploy	Terraform apply	2026-12-16T23:25:55.7690417Z               + cidr_blocks      = [
+deploy	Terraform apply	2026-12-16T23:25:55.7691163Z                   + "0.0.0.0/0",
+deploy	Terraform apply	2026-12-16T23:25:55.7691979Z                 ]
+deploy	Terraform apply	2026-12-16T23:25:55.7692862Z               + description      = "Allow outbound access for dnf and SSM agent"
+deploy	Terraform apply	2026-12-16T23:25:55.7693992Z               + from_port        = 0
+deploy	Terraform apply	2026-12-16T23:25:55.7694907Z               + ipv6_cidr_blocks = []
+deploy	Terraform apply	2026-12-16T23:25:55.7695754Z               + prefix_list_ids  = []
+deploy	Terraform apply	2026-12-16T23:25:55.7696767Z               + protocol         = "-1"
+deploy	Terraform apply	2026-12-16T23:25:55.7697739Z               + security_groups  = []
+deploy	Terraform apply	2026-12-16T23:25:55.7698444Z               + self             = false
+deploy	Terraform apply	2026-12-16T23:25:55.7699268Z               + to_port          = 0
+deploy	Terraform apply	2026-12-16T23:25:55.7699962Z             },
+deploy	Terraform apply	2026-12-16T23:25:55.7701119Z         ]
+deploy	Terraform apply	2026-12-16T23:25:55.7701799Z       + id                     = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7702614Z       + ingress                = [
+deploy	Terraform apply	2026-12-16T23:25:55.7703410Z           + {
+deploy	Terraform apply	2026-12-16T23:25:55.7704033Z               + cidr_blocks      = [
+deploy	Terraform apply	2026-12-16T23:25:55.7704867Z                   + "98.93.190.177/32",
+deploy	Terraform apply	2026-12-16T23:25:55.7705619Z                 ]
+deploy	Terraform apply	2026-12-16T23:25:55.7706302Z               + description      = "HTTP"
+deploy	Terraform apply	2026-12-16T23:25:55.7707182Z               + from_port        = 80
+deploy	Terraform apply	2026-12-16T23:25:55.7707952Z               + ipv6_cidr_blocks = []
+deploy	Terraform apply	2026-12-16T23:25:55.7708838Z               + prefix_list_ids  = []
+deploy	Terraform apply	2026-12-16T23:25:55.7709712Z               + protocol         = "tcp"
+deploy	Terraform apply	2026-12-16T23:25:55.7710973Z               + security_groups  = []
+deploy	Terraform apply	2026-12-16T23:25:55.7711784Z               + self             = false
+deploy	Terraform apply	2026-12-16T23:25:55.7712653Z               + to_port          = 80
+deploy	Terraform apply	2026-12-16T23:25:55.7713352Z             },
+deploy	Terraform apply	2026-12-16T23:25:55.7714017Z         ]
+deploy	Terraform apply	2026-12-16T23:25:55.7714660Z       + name                   = "final-dev-web"
+deploy	Terraform apply	2026-12-16T23:25:55.7715765Z       + name_prefix            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7716707Z       + owner_id               = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7717516Z       + revoke_rules_on_delete = false
+deploy	Terraform apply	2026-12-16T23:25:55.7718394Z       + tags                   = {
+deploy	Terraform apply	2026-12-16T23:25:55.7719189Z           + "Name" = "final-dev-web-sg"
+deploy	Terraform apply	2026-12-16T23:25:55.7720071Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7720746Z       + tags_all               = {
+deploy	Terraform apply	2026-12-16T23:25:55.7721549Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7722413Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7723270Z           + "Name"        = "final-dev-web-sg"
+deploy	Terraform apply	2026-12-16T23:25:55.7724114Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7725106Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7725971Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7726684Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7727399Z       + vpc_id                 = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7728260Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7728660Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7729182Z   # module.app.aws_subnet.public["a"] will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7730149Z   + resource "aws_subnet" "public" {
+deploy	Terraform apply	2026-12-16T23:25:55.7731085Z       + arn                                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7732140Z       + assign_ipv6_address_on_creation                = false
+deploy	Terraform apply	2026-12-16T23:25:55.7733189Z       + availability_zone                              = "us-east-1a"
+deploy	Terraform apply	2026-12-16T23:25:55.7734484Z       + availability_zone_id                           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7735655Z       + cidr_block                                     = "10.40.1.0/24"
+deploy	Terraform apply	2026-12-16T23:25:55.7736877Z       + enable_dns64                                   = false
+deploy	Terraform apply	2026-12-16T23:25:55.7737914Z       + enable_resource_name_dns_a_record_on_launch    = false
+deploy	Terraform apply	2026-12-16T23:25:55.7738955Z       + enable_resource_name_dns_aaaa_record_on_launch = false
+deploy	Terraform apply	2026-12-16T23:25:55.7740177Z       + id                                             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7741930Z       + ipv6_cidr_block_association_id                 = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7743154Z       + ipv6_native                                    = false
+deploy	Terraform apply	2026-12-16T23:25:55.7744352Z       + map_public_ip_on_launch                        = false
+deploy	Terraform apply	2026-12-16T23:25:55.7745416Z       + owner_id                                       = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7746747Z       + private_dns_hostname_type_on_launch            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7747923Z       + tags                                           = {
+deploy	Terraform apply	2026-12-16T23:25:55.7748850Z           + "Name" = "final-dev-public-a"
+deploy	Terraform apply	2026-12-16T23:25:55.7749797Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7750504Z       + tags_all                                       = {
+deploy	Terraform apply	2026-12-16T23:25:55.7751497Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7752329Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7753080Z           + "Name"        = "final-dev-public-a"
+deploy	Terraform apply	2026-12-16T23:25:55.7754081Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7755101Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7756087Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7756899Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7757673Z       + vpc_id                                         = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7758755Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7759114Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7759465Z   # module.app.aws_subnet.public["b"] will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7760345Z   + resource "aws_subnet" "public" {
+deploy	Terraform apply	2026-12-16T23:25:55.7761052Z       + arn                                            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7762398Z       + assign_ipv6_address_on_creation                = false
+deploy	Terraform apply	2026-12-16T23:25:55.7763424Z       + availability_zone                              = "us-east-1b"
+deploy	Terraform apply	2026-12-16T23:25:55.7764517Z       + availability_zone_id                           = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7765527Z       + cidr_block                                     = "10.40.2.0/24"
+deploy	Terraform apply	2026-12-16T23:25:55.7766425Z       + enable_dns64                                   = false
+deploy	Terraform apply	2026-12-16T23:25:55.7767282Z       + enable_resource_name_dns_a_record_on_launch    = false
+deploy	Terraform apply	2026-12-16T23:25:55.7768225Z       + enable_resource_name_dns_aaaa_record_on_launch = false
+deploy	Terraform apply	2026-12-16T23:25:55.7769156Z       + id                                             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7770254Z       + ipv6_cidr_block_association_id                 = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7771322Z       + ipv6_native                                    = false
+deploy	Terraform apply	2026-12-16T23:25:55.7772281Z       + map_public_ip_on_launch                        = false
+deploy	Terraform apply	2026-12-16T23:25:55.7773246Z       + owner_id                                       = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7774377Z       + private_dns_hostname_type_on_launch            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7775373Z       + tags                                           = {
+deploy	Terraform apply	2026-12-16T23:25:55.7776092Z           + "Name" = "final-dev-public-b"
+deploy	Terraform apply	2026-12-16T23:25:55.7776719Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7777254Z       + tags_all                                       = {
+deploy	Terraform apply	2026-12-16T23:25:55.7777972Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7778572Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7779223Z           + "Name"        = "final-dev-public-b"
+deploy	Terraform apply	2026-12-16T23:25:55.7779942Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7780607Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7781323Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7781930Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7782526Z       + vpc_id                                         = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7783331Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7783592Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7783886Z   # module.app.aws_vpc.main will be created
+deploy	Terraform apply	2026-12-16T23:25:55.7784600Z   + resource "aws_vpc" "main" {
+deploy	Terraform apply	2026-12-16T23:25:55.7785288Z       + arn                                  = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7786493Z       + cidr_block                           = "10.40.0.0/16"
+deploy	Terraform apply	2026-12-16T23:25:55.7787397Z       + default_network_acl_id               = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7788357Z       + default_route_table_id               = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7789307Z       + default_security_group_id            = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7790236Z       + dhcp_options_id                      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7791154Z       + enable_dns_hostnames                 = true
+deploy	Terraform apply	2026-12-16T23:25:55.7792001Z       + enable_dns_support                   = true
+deploy	Terraform apply	2026-12-16T23:25:55.7792953Z       + enable_network_address_usage_metrics = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7793969Z       + id                                   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7794985Z       + instance_tenancy                     = "default"
+deploy	Terraform apply	2026-12-16T23:25:55.7795911Z       + ipv6_association_id                  = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7796905Z       + ipv6_cidr_block                      = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7797889Z       + ipv6_cidr_block_network_border_group = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7798892Z       + main_route_table_id                  = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7799795Z       + owner_id                             = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7801470Z       + tags                                 = {
+deploy	Terraform apply	2026-12-16T23:25:55.7802247Z           + "Name" = "final-dev-vpc"
+deploy	Terraform apply	2026-12-16T23:25:55.7802907Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7803455Z       + tags_all                             = {
+deploy	Terraform apply	2026-12-16T23:25:55.7804732Z           + "Course"      = "ACS730"
+deploy	Terraform apply	2026-12-16T23:25:55.7805382Z           + "Environment" = "dev"
+deploy	Terraform apply	2026-12-16T23:25:55.7805963Z           + "Name"        = "final-dev-vpc"
+deploy	Terraform apply	2026-12-16T23:25:55.7806692Z           + "Owner"       = "kliu106"
+deploy	Terraform apply	2026-12-16T23:25:55.7807400Z           + "Project"     = "final-project"
+deploy	Terraform apply	2026-12-16T23:25:55.7808142Z           + "Role"        = "api"
+deploy	Terraform apply	2026-12-16T23:25:55.7808795Z         }
+deploy	Terraform apply	2026-12-16T23:25:55.7809283Z     }
+deploy	Terraform apply	2026-12-16T23:25:55.7809522Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7809740Z Plan: 11 to add, 0 to change, 0 to destroy.
+deploy	Terraform apply	2026-12-16T23:25:55.7810207Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7810412Z Changes to Outputs:
+deploy	Terraform apply	2026-12-16T23:25:55.7811106Z   + alarm_name          = "final-project-dev-backend-status"
+deploy	Terraform apply	2026-12-16T23:25:55.7812059Z   + backend_instance_id = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7812935Z   + backend_public_ip   = (known after apply)
+deploy	Terraform apply	2026-12-16T23:25:55.7813441Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7814504Z ─────────────────────────────────────────────────────────────────────────────
+deploy	Terraform apply	2026-12-16T23:25:55.7815257Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7815503Z Saved the plan to: tfplan
+deploy	Terraform apply	2026-12-16T23:25:55.7815894Z 
+deploy	Terraform apply	2026-12-16T23:25:55.7816415Z To perform exactly these actions, run the following command to apply:
+deploy	Terraform apply	2026-12-16T23:25:55.7817464Z     terraform apply "tfplan"
+deploy	Terraform apply	2026-12-16T23:26:02.8963509Z module.app.aws_vpc.main: Creating...
+deploy	Terraform apply	2026-12-16T23:26:12.8980760Z module.app.aws_vpc.main: Still creating... [10s elapsed]
+deploy	Terraform apply	2026-12-16T23:26:14.7502566Z module.app.aws_vpc.main: Creation complete after 12s [id=vpc-078a1ebef02676554]
+deploy	Terraform apply	2026-12-16T23:26:14.7717737Z module.app.aws_internet_gateway.main: Creating...
+deploy	Terraform apply	2026-12-16T23:26:14.7784750Z module.app.aws_subnet.public["b"]: Creating...
+deploy	Terraform apply	2026-12-16T23:26:14.7805197Z module.app.aws_security_group.web: Creating...
+deploy	Terraform apply	2026-12-16T23:26:14.7806726Z module.app.aws_subnet.public["a"]: Creating...
+deploy	Terraform apply	2026-12-16T23:26:15.1980647Z module.app.aws_internet_gateway.main: Creation complete after 0s [id=igw-0c93ce80210b49fad]
+deploy	Terraform apply	2026-12-16T23:26:15.2113309Z module.app.aws_route_table.public: Creating...
+deploy	Terraform apply	2026-12-16T23:26:15.3386377Z module.app.aws_subnet.public["b"]: Creation complete after 0s [id=subnet-0ce7d00a32231887c]
+deploy	Terraform apply	2026-12-16T23:26:15.3853485Z module.app.aws_subnet.public["a"]: Creation complete after 0s [id=subnet-053e7595d9385de83]
+deploy	Terraform apply	2026-12-16T23:26:16.1565624Z module.app.aws_route_table.public: Creation complete after 1s [id=rtb-0f630630f28300a91]
+deploy	Terraform apply	2026-12-16T23:26:16.1631986Z module.app.aws_route_table_association.public["b"]: Creating...
+deploy	Terraform apply	2026-12-16T23:26:16.1653851Z module.app.aws_route_table_association.public["a"]: Creating...
+deploy	Terraform apply	2026-12-16T23:26:16.4701661Z module.app.aws_route_table_association.public["b"]: Creation complete after 0s [id=rtbassoc-0058dd7bebd92a688]
+deploy	Terraform apply	2026-12-16T23:26:16.5224542Z module.app.aws_route_table_association.public["a"]: Creation complete after 1s [id=rtbassoc-0ea1dfb48eed2bbf8]
+deploy	Terraform apply	2026-12-16T23:26:17.2992482Z module.app.aws_security_group.web: Creation complete after 2s [id=sg-04a63691dc59f0d2f]
+deploy	Terraform apply	2026-12-16T23:26:17.3156178Z module.app.aws_instance.web[0]: Creating...
+deploy	Terraform apply	2026-12-16T23:26:27.3219099Z module.app.aws_instance.web[0]: Still creating... [10s elapsed]
+deploy	Terraform apply	2026-12-16T23:26:30.0709842Z module.app.aws_instance.web[0]: Creation complete after 13s [id=i-0420fb16a040a24a1]
+deploy	Terraform apply	2026-12-16T23:26:30.0852522Z aws_cloudwatch_metric_alarm.backend_status: Creating...
+deploy	Terraform apply	2026-12-16T23:26:30.0880525Z module.app.aws_cloudwatch_metric_alarm.cpu_high[0]: Creating...
+deploy	Terraform apply	2026-12-16T23:26:30.2377612Z module.app.aws_cloudwatch_metric_alarm.cpu_high[0]: Creation complete after 0s [id=final-dev-cpu-high-0]
+deploy	Terraform apply	2026-12-16T23:26:30.2989704Z aws_cloudwatch_metric_alarm.backend_status: Creation complete after 0s [id=final-project-dev-backend-status]
+deploy	Terraform apply	2026-12-16T23:26:30.4785154Z 
+deploy	Terraform apply	2026-12-16T23:26:30.4786354Z Apply complete! Resources: 11 added, 0 changed, 0 destroyed.
+deploy	Terraform apply	2026-12-16T23:26:30.4787059Z 
+deploy	Terraform apply	2026-12-16T23:26:30.4787254Z Outputs:
+deploy	Terraform apply	2026-12-16T23:26:30.4787527Z 
+deploy	Terraform apply	2026-12-16T23:26:30.4787893Z alarm_name = "final-project-dev-backend-status"
+deploy	Terraform apply	2026-12-16T23:26:30.4802401Z backend_instance_id = "i-0420fb16a040a24a1"
+deploy	Terraform apply	2026-12-16T23:26:30.4803503Z backend_public_ip = "98.91.28.255"

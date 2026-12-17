@@ -1,0 +1,19 @@
+NAME                            READY   STATUS    RESTARTS   AGE     IP           NODE                         NOMINATED NODE   READINESS GATES
+pod/frontend-54d69b6c8b-swd4t   1/1     Running   0          9m51s   10.244.0.5   acs730-final-control-plane   <none>           <none>
+pod/frontend-54d69b6c8b-xdwz9   1/1     Running   0          9m51s   10.244.0.6   acs730-final-control-plane   <none>           <none>
+
+NAME               TYPE       CLUSTER-IP    EXTERNAL-IP   PORT(S)        AGE     SELECTOR
+service/frontend   NodePort   10.96.10.39   <none>        80:30090/TCP   9m51s   app=frontend
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                       SELECTOR
+deployment.apps/frontend   2/2     2            2           9m51s   frontend     final-frontend:sha-863df8a   app=frontend
+
+NAME                                  DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                       SELECTOR
+replicaset.apps/frontend-54d69b6c8b   2         2         2       9m52s   frontend     final-frontend:sha-863df8a   app=frontend,pod-template-hash=54d69b6c8b
+
+NAME                 ENDPOINTS                         AGE
+endpoints/frontend   10.244.0.5:8000,10.244.0.6:8000   9m52s
+
+NAME                         DATA   AGE
+configmap/backend-config     1      9m52s
+configmap/kube-root-ca.crt   1      13m
